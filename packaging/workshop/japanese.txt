@@ -15,5 +15,7 @@ Orbit — 軌道から眺める地球とシステムモニター
 
 管理者の承認後、自動起動する Windows サービスと、必要に応じて共有ドライバー PawnIO をインストールします。計測値は PC 内で処理され、同じ PC の他のアプリからも読み取れます。Windows の「設定 → アプリ」で Orbit Monitor を削除しても PawnIO は残ります。
 
+航空宇宙技術の分野で全人類のために卓越した成果を上げてきた SpaceX チームの皆様に感謝します。
+
 AntDesk-Orbit · Antknt47
 https://github.com/Antknt47/AntDesk-Orbit/releases

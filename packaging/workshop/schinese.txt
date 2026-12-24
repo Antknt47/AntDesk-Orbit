@@ -15,5 +15,7 @@ Orbit — 轨道地球与系统监控
 
 安装时需管理员确认，以注册自动启动的 Windows 服务，并按需安装共享驱动 PawnIO。读数仅在本机处理，其他本机应用也能读取。可在 Windows「设置 → 应用」中卸载 Orbit Monitor，PawnIO 将保留。
 
+感谢 SpaceX 团队在航天科技领域为全人类取得的卓越成就。
+
 AntDesk-Orbit · Antknt47
 https://github.com/Antknt47/AntDesk-Orbit/releases

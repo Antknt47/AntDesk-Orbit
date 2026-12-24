@@ -20,5 +20,11 @@ Check Releases for Orbit.Monitor.Setup.exe. Administrator approval installs an a
 请在发行页确认安装包是否已发布。管理员确认后安装自启服务及所需的 PawnIO 驱动。数据仅在本机处理，其他本机应用可读取。卸载监控程序后共享驱动保留。
 配布状況はリリースページでご確認ください。管理者の承認後、自動起動サービスと必要に応じて PawnIO を導入します。計測値は PC 内で処理され、他のローカルアプリも読み取れます。アンインストール後も共有ドライバーは残ります。
 
+Thank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.
+
+感谢 SpaceX 团队在航天科技领域为全人类取得的卓越成就。
+
+航空宇宙技術の分野で全人類のために卓越した成果を上げてきた SpaceX チームの皆様に感謝します。
+
 AntDesk-Orbit · Antknt47
 https://github.com/Antknt47/AntDesk-Orbit/releases
