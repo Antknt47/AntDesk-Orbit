@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -18,7 +18,9 @@ parts.push('Material UI',read('LICENSE-MUI.txt'),'Assets and astronomy',read('pu
   'Rajdhani',read('public/OFL-Rajdhani.txt'));
 writeFileSync(join(root,'THIRD_PARTY_NOTICES.txt'),parts.join('\n\n').replace(/\r\n/g,'\n'));
 
-const allowed = ['assets','project.json','index.html','credits.txt','OFL-Rajdhani.txt','THIRD_PARTY_NOTICES.txt'];
+const legal = ['LICENSE','NOTICE'];
+for (const file of legal) copyFileSync(file,join(root,file));
+const allowed = [...legal,'assets','project.json','index.html','credits.txt','OFL-Rajdhani.txt','THIRD_PARTY_NOTICES.txt'];
 assert.deepEqual(readdirSync(root).sort(),allowed.sort());
 const assets = readdirSync(join(root,'assets'));
 const code = [read(join(root,project.file))];

@@ -62,6 +62,8 @@ npm run preview
 
 在 Windows x64 上打包两个下载项需要 .NET 8 SDK 或更高版本、PowerShell 7 和 Inno Setup 6.7.3。执行 `npm ci` 后运行 `pwsh -File packaging/release.ps1`。壁纸 ZIP、独立安装器和 SHA-256 校验清单输出到 `publish/releases/`。Wallpaper Engine 项目只需导入解压后的网页文件。请从干净的工作区构建，运行前核对安装器签名或校验值。
 
-## 第三方许可
+## 许可与署名
 
-[MUI 许可证](LICENSE-MUI.txt)
+本项目原创的壁纸代码、着色器、Orbit Monitor、测试和打包脚本采用 [Apache 2.0](LICENSE) 许可。署名信息见 [NOTICE](NOTICE)。
+
+作者保留对[项目品牌与原创宣传素材](TRADEMARKS.md)的相关权利，包括截图中的原创部分。[第三方软件与素材](THIRD_PARTY_NOTICES.md)沿用各自的许可。经处理的 HYG 星表仍采用 CC BY-SA 4.0 许可。

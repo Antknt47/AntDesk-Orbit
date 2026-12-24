@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -8,6 +8,7 @@ const deps=JSON.parse(read(join(stage,'Orbit.Monitor.deps.json')));
 const folders=Object.keys(JSON.parse(read('monitor/obj/project.assets.json')).packageFolders);
 const notices=['Orbit Monitor | Third-party software',
   'Installer built with Inno Setup by Jordan Russell and Martijn Laan. https://jrsoftware.org/',
+  'PawnIO 2.2.0 — namazso. All rights reserved. Official installer redistributed unmodified.\nhttps://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0',
   'The following MPL 2.0 libraries are unmodified. Source code is available at the linked revisions.'];
 const mpl=['LibreHardwareMonitorLib','DiskInfoToolkit','RAMSPDToolkit-NDD','BlackSharp.Core'];
 const sources=[];
@@ -35,6 +36,7 @@ for(const key of Object.keys(deps.libraries)) {
   } else throw Error('Unreviewed dependency: '+key);
 }
 assert.equal(sources.length,mpl.length);
-notices.push('PawnIO 2.2.0 — namazso. All rights reserved. Official installer redistributed unmodified.\nhttps://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0',...sources,read('packaging/licenses/MPL-2.0.txt'),read('packaging/licenses/LibreHardwareMonitor-notices.txt'),
+for (const file of ['LICENSE','NOTICE']) copyFileSync(file,join(stage,file));
+notices.push(...sources,read('packaging/licenses/MPL-2.0.txt'),read('packaging/licenses/LibreHardwareMonitor-notices.txt'),
   'Windows runtime and managed dependency inventory',Object.keys(deps.libraries).filter(k=>!k.startsWith('runtime.')).join('\n'),...licenses);
 writeFileSync(join(stage,'THIRD_PARTY_NOTICES.txt'),notices.join('\n\n').replace(/\r\n/g,'\n'));

@@ -62,6 +62,8 @@ npm run preview
 
 Windows x64 で両方の配布物を作成するには .NET 8 SDK 以降、PowerShell 7、Inno Setup 6.7.3 が必要です。`npm ci` の後で `pwsh -File packaging/release.ps1` を実行します。壁紙 ZIP、個別のインストーラー、SHA-256 チェックサムが `publish/releases/` に出力されます。Wallpaper Engine には展開した Web ファイルだけを読み込みます。クリーンな作業ツリーからビルドし、実行前に署名またはチェックサムを確認してください。
 
-## サードパーティーライセンス
+## ライセンスとクレジット
 
-[MUI ライセンス](LICENSE-MUI.txt)
+本プロジェクトで独自に開発した壁紙のコード、シェーダー、Orbit Monitor、テスト、パッケージ作成スクリプトには [Apache 2.0](LICENSE) が適用されます。著作権表示は [NOTICE](NOTICE) をご覧ください。
+
+[プロジェクトのブランドと独自の広報素材](TRADEMARKS.md)に関する権利は、スクリーンショットのうち作者が独自に制作した部分を含め、作者が留保します。[第三者のソフトウェアと素材](THIRD_PARTY_NOTICES.md)にはそれぞれのライセンスが適用されます。加工した HYG 星表には引き続き CC BY-SA 4.0 が適用されます。

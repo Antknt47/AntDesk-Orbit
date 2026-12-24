@@ -62,6 +62,8 @@ Open the local URL printed in the terminal. The build runs TypeScript checks and
 
 To package both downloads on Windows x64, install the .NET 8 SDK or later, PowerShell 7 and Inno Setup 6.7.3. Run `pwsh -File packaging/release.ps1` after `npm ci`. The wallpaper ZIP, separate installer and SHA-256 checksums are written to `publish/releases/`. Only the extracted web files belong in the Wallpaper Engine project. Build from a clean working tree and verify the installer signature or checksum before running it.
 
-## Third-party notices
+## License and credits
 
-[MUI license](LICENSE-MUI.txt)
+The original wallpaper code, shaders, Orbit Monitor, tests and packaging scripts are licensed under [Apache 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.
+
+The author reserves rights in the [project branding and original promotional material](TRADEMARKS.md), including original contributions to the screenshots. [Third-party software and assets](THIRD_PARTY_NOTICES.md) retain their own terms. The adapted HYG star catalog remains under CC BY-SA 4.0.

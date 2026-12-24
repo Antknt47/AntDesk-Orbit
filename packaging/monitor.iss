@@ -67,6 +67,8 @@ Source: "{#Payload}\*.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\Orbit.Monitor.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\Orbit.Monitor.deps.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\Orbit.Monitor.runtimeconfig.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Payload}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#Payload}\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\THIRD_PARTY_NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Code]
