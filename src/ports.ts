@@ -25,7 +25,7 @@ declare global {
     wallpaperPropertyListener?: {
       setPaused(value: boolean): void;
       applyUserProperties(properties: Record<string, { value: unknown }>): void;
-      applyGeneralProperties(properties: { fps?: number }): void;
+      applyGeneralProperties(properties: { fps?: number; language?: string }): void;
     };
     orbitSources?: { telemetry?: TelemetryProvider; background?: BackgroundSource };
   }

@@ -83,6 +83,10 @@ export async function verifyTelemetry(browser,url) {
     }),value);
     await mode('demo');
     await simulated.waitFor({timeout:2500});
+    for (const [language,label] of [['zh-chs','模拟数据'],['ja-jp','シミュレーション'],['es-es','SIMULATED'],['en-us','SIMULATED']]) {
+      await page.evaluate(language=>window.wallpaperPropertyListener.applyGeneralProperties({language}),language);
+      await page.getByText(label,{exact:true}).waitFor({timeout:3000});
+    }
     await mode('live');
     await offline.waitFor({timeout:2500});
     assert.equal(await page.locator('.processors, .system .details, aside').count(),0);

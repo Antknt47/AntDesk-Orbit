@@ -6,6 +6,7 @@ const presets = {
 export type Quality = keyof typeof presets;
 export type Photography = 'realistic' | 'cinematic';
 export const settings = {
+  demoLabel: 'SIMULATED',
   live: location.protocol === 'file:' || new URLSearchParams(location.search).has('live'),
   photo: 'realistic' as Photography, quality: 'balanced' as Quality, motion: 'auto', limit: 30, paused: false,
   lens: 0, horizon: 0, yaw: 0, roll: 0, grade: 'auto', stars: 'auto', exposure: 0, glare: 100, speed: 30
@@ -81,6 +82,11 @@ window.wallpaperPropertyListener = {
     change();
   },
   applyGeneralProperties(properties) {
+    if (properties.language) {
+      const language = properties.language.toLowerCase();
+      settings.demoLabel = language === 'zh-chs' ? '模拟数据' : language === 'ja-jp' ? 'シミュレーション' : 'SIMULATED';
+      window.dispatchEvent(new Event('orbitlanguage'));
+    }
     const fps = Number(properties.fps);
     if (Number.isFinite(fps) && fps > 0) { settings.limit = fps; change(); }
   },

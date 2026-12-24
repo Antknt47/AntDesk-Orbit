@@ -13,6 +13,7 @@ const local = localTelemetry();
 const sky = window.orbitSources?.background;
 
 function App() {
+  const [demoLabel,setDemoLabel] = useState(settings.demoLabel);
   const [live,setLive] = useState(settings.live);
   const provider = injected ?? (live ? local : undefined);
   const [frame, setFrame] = useState({ now: Date.now(), data: {} as Snapshot, provider });
@@ -20,7 +21,14 @@ function App() {
   useEffect(() => {
     const select = () => setLive(settings.live);
     window.addEventListener('orbittelemetry',select);
-    return () => window.removeEventListener('orbittelemetry',select);
+    const translate = () => setDemoLabel(settings.demoLabel);
+    window.addEventListener('orbitlanguage',translate);
+    select();
+    translate();
+    return () => {
+      window.removeEventListener('orbittelemetry',select);
+      window.removeEventListener('orbitlanguage',translate);
+    };
   },[]);
   useEffect(() => {
     setFailed(false);
@@ -63,7 +71,7 @@ function App() {
   const data = frame.provider === provider ? frame.data : {};
   const offline = failed || (provider === local && getValidValue(data,'ram',frame.now) === null);
   return <OrbitalTelemetry now={frame.now} data={data} sky={<OrbitalSky override={sky} />}
-    badge={offline ? 'OFFLINE' : provider ? '' : 'SIMULATED'} />;
+    badge={offline ? 'OFFLINE' : provider ? '' : demoLabel} />;
 }
 
 createRoot(document.getElementById('root')!).render(<App />);

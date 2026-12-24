@@ -8,6 +8,20 @@ const project = JSON.parse(read(join(root,'project.json')));
 assert.equal(project.type,'web');
 assert.equal(project.file,'index.html');
 assert.equal(project.visibility,'private');
+const { properties, localization } = project.general;
+const tokens = Object.values(properties).flatMap(p => [p.text,...(p.options ?? []).map(o => o.label)]);
+for (const lang of ['en-us','zh-chs','ja-jp']) {
+  for (const key of tokens) {
+    assert.match(key,/^user_\w+$/);
+    assert(localization[lang][key]?.trim(),lang+' missing '+key);
+  }
+}
+for (const [key,value] of Object.entries({quality:'balanced',photo:'cinematic',lens:'35',grade:'film',
+  stars:'cinematic',taskbar:'auto',motion:'auto',telemetry:'live'})) {
+  const property = properties['orbit'+key];
+  assert.equal(property.value,value);
+  assert(property.options.some(option => option.value === value));
+}
 const parts = ['AntDesk-Orbit | Third-party notices'];
 for (const name of ['react','react-dom','scheduler']) {
   const dir = join('node_modules',name);

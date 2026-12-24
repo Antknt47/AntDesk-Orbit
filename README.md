@@ -23,6 +23,8 @@ Flyover speed sets a visual speed limit of 5–90°/s, initially 30°/s. Longer 
 
 ## Wallpaper Engine settings
 
+On first use, Wallpaper Engine starts with Balanced quality, Cinematic photography, a 35 mm lens, Film grading and Cinematic stars. Background frame rate and taskbar clearance are automatic. Settings and the demo indicator follow Wallpaper Engine’s language (English, Simplified Chinese or Japanese, with English as the fallback). Instrument abbreviations stay in English.
+
 Taskbar clearance defaults to Auto. In a full-height wallpaper, the bottom instruments move above the space reserved by the desktop. The background stays full screen. For hidden taskbars or inaccurate work areas, select Manual and set 0–160 CSS pixels (default 48), or select Off for the original spacing.
 
 Open `dist/project.json` in Wallpaper Engine. Atlas uses a soft terrain palette, a geographic grid and a 720p pixel budget. Balanced is the default. Ultra adds procedural cloud detail, directional filtering where supported and up to 1.25× background sampling per axis within a 4K pixel budget. All three keep the instruments at display resolution.
@@ -34,6 +36,8 @@ Original keeps a 60° vertical field of view. The 28–170 mm lenses use a 36 mm
 Color grade and Stars follow Photography in Auto. Film balances cool shadows and warm highlights. Soft compresses highlights further. Cinematic and Deep space keep stars visible in daylight as an artistic effect. Fainter stars get a brightness boost without increasing their size. Exposure adjusts the Earth and atmosphere in hundredths of a stop. Lens glare adjusts the flare independently of the solar disk.
 
 Auto targets 5, 15 and 30 FPS respectively, subject to the host limit. Still freezes the background while the clock and gauges continue updating. For games, [stop the wallpaper on fullscreen to release memory](https://help.wallpaperengine.io/en/performance/game.html).
+
+The Earth, clock and globe work offline without an installer. Select **Telemetry → Demo** to preview the gauges. For local readings, check [Releases](https://github.com/Antknt47/AntDesk-Orbit/releases) for the optional companion and compare its SHA-256 with `SHA256SUMS.txt` before running it. The wallpaper and Orbit Monitor do not upload readings. Other processes on the same PC can read the local endpoint without authentication.
 
 **Live telemetry** is optional. On Windows 10/11 x64, run `Orbit.Monitor.Setup.exe` from the companion release once and approve the Windows administrator prompt. The installer includes the .NET runtime and registers **Orbit Monitor** as an automatic Windows service under LocalSystem. No account, port settings or separate monitoring app are needed. Uninstall **Orbit Monitor** from Windows Settings → Apps.
 

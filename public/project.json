@@ -1,6 +1,6 @@
 {
-  "title": "AntDesk-Orbit",
-  "description": "Orbit desktop with local PC telemetry and an optional demo mode.",
+  "title": "Orbit — Orbital Earth & System Monitor",
+  "description": "A simulated Earth orbit with an interactive globe and clock. Optional hardware gauges use Orbit Monitor or labeled demo readings.",
   "type": "web",
   "file": "index.html",
   "visibility": "private",
@@ -9,126 +9,132 @@
       "orbitsetup": {
         "order": 0,
         "type": "text",
-        "text": "<b>Orbit.Monitor.Setup.exe</b><br>可选监控服务，缺少 PawnIO 驱动时一并安装。<br>Optional monitoring service. Includes the PawnIO driver if missing.<br>任意の監視サービスです。PawnIO ドライバーがない場合は同時にインストールします。",
+        "text": "user_orbitsetup",
         "value": false
       },
       "orbittelemetry": {
         "order": 1,
-        "text": "监控数据 / Telemetry / 計測データ",
+        "text": "user_orbittelemetry",
         "type": "combo",
         "value": "live",
         "options": [
-          { "value": "live", "label": "本机 / Local / この PC" },
-          { "value": "demo", "label": "演示 / Demo / デモ" }
+          {
+            "value": "live",
+            "label": "user_orbittelemetry_live"
+          },
+          {
+            "value": "demo",
+            "label": "user_orbittelemetry_demo"
+          }
         ]
       },
       "orbitquality": {
         "order": 2,
-        "text": "图像质量 / Quality / 画質",
+        "text": "user_orbitquality",
         "type": "combo",
         "value": "balanced",
         "options": [
           {
             "value": "atlas",
-            "label": "星图 · 省电 / Atlas / 省電力"
+            "label": "user_orbitquality_atlas"
           },
           {
             "value": "balanced",
-            "label": "均衡 / Balanced / 標準"
+            "label": "user_orbitquality_balanced"
           },
           {
             "value": "ultra",
-            "label": "电影 / Ultra / シネマ"
+            "label": "user_orbitquality_ultra"
           }
         ]
       },
       "orbitmotion": {
         "order": 3,
-        "text": "背景帧率 / Background FPS / 背景 FPS",
+        "text": "user_orbitmotion",
         "type": "combo",
         "value": "auto",
         "options": [
           {
             "value": "auto",
-            "label": "自动 / Auto / 自動"
+            "label": "user_orbitmotion_auto"
           },
           {
             "value": "static",
-            "label": "静态 / Still / 静止"
+            "label": "user_orbitmotion_static"
           },
           {
             "value": "5",
-            "label": "5 FPS"
+            "label": "user_orbitmotion_5"
           },
           {
             "value": "10",
-            "label": "10 FPS"
+            "label": "user_orbitmotion_10"
           },
           {
             "value": "15",
-            "label": "15 FPS"
+            "label": "user_orbitmotion_15"
           },
           {
             "value": "30",
-            "label": "30 FPS"
+            "label": "user_orbitmotion_30"
           }
         ]
       },
       "orbitphoto": {
         "order": 4,
-        "text": "摄影模式 / Photography / 撮影モード",
+        "text": "user_orbitphoto",
         "type": "combo",
-        "value": "realistic",
+        "value": "cinematic",
         "options": [
           {
             "value": "realistic",
-            "label": "真实摄影 / Realistic / リアル"
+            "label": "user_orbitphoto_realistic"
           },
           {
             "value": "cinematic",
-            "label": "电影摄影 / Cinematic / シネマ"
+            "label": "user_orbitphoto_cinematic"
           }
         ]
       },
       "orbitlens": {
         "order": 5,
-        "text": "镜头 / Lens / レンズ",
+        "text": "user_orbitlens",
         "type": "combo",
-        "value": "0",
+        "value": "35",
         "options": [
           {
             "value": "0",
-            "label": "原始 / Original 60° / 標準 60°"
+            "label": "user_orbitlens_0"
           },
           {
             "value": "28",
-            "label": "28 mm"
+            "label": "user_orbitlens_28"
           },
           {
             "value": "35",
-            "label": "35 mm"
+            "label": "user_orbitlens_35"
           },
           {
             "value": "45",
-            "label": "45 mm"
+            "label": "user_orbitlens_45"
           },
           {
             "value": "58",
-            "label": "58 mm"
+            "label": "user_orbitlens_58"
           },
           {
             "value": "85",
-            "label": "85 mm"
+            "label": "user_orbitlens_85"
           },
           {
             "value": "170",
-            "label": "170 mm"
+            "label": "user_orbitlens_170"
           }
         ]
       },
       "orbithorizon": {
         "order": 6,
-        "text": "地平线偏移 / Horizon offset (%) / 地平線の移動",
+        "text": "user_orbithorizon",
         "type": "slider",
         "value": 0,
         "min": -15,
@@ -136,7 +142,7 @@
       },
       "orbityaw": {
         "order": 7,
-        "text": "偏航 / Yaw (°) / 水平回転",
+        "text": "user_orbityaw",
         "type": "slider",
         "value": 0,
         "min": -30,
@@ -144,7 +150,7 @@
       },
       "orbitroll": {
         "order": 8,
-        "text": "横滚 / Roll (°) / 傾き",
+        "text": "user_orbitroll",
         "type": "slider",
         "value": 0,
         "min": -5,
@@ -152,31 +158,31 @@
       },
       "orbitgrade": {
         "order": 9,
-        "text": "调色 / Color grade / 色調",
+        "text": "user_orbitgrade",
         "type": "combo",
-        "value": "auto",
+        "value": "film",
         "options": [
           {
             "value": "auto",
-            "label": "跟随摄影模式 / Auto / 撮影モードに連動"
+            "label": "user_orbitgrade_auto"
           },
           {
             "value": "neutral",
-            "label": "中性 / Neutral / ニュートラル"
+            "label": "user_orbitgrade_neutral"
           },
           {
             "value": "film",
-            "label": "电影 / Film / フィルム"
+            "label": "user_orbitgrade_film"
           },
           {
             "value": "soft",
-            "label": "柔光 / Soft / ソフト"
+            "label": "user_orbitgrade_soft"
           }
         ]
       },
       "orbitexposure": {
         "order": 10,
-        "text": "背景曝光 / Exposure (EV × 100) / 背景露出",
+        "text": "user_orbitexposure",
         "type": "slider",
         "value": 0,
         "min": -100,
@@ -184,7 +190,7 @@
       },
       "orbitglare": {
         "order": 11,
-        "text": "镜头眩光 / Lens glare (%) / フレア",
+        "text": "user_orbitglare",
         "type": "slider",
         "value": 100,
         "min": 0,
@@ -192,7 +198,7 @@
       },
       "orbitspeed": {
         "order": 13,
-        "text": "变轨速度 / Flyover speed (°/s) / 移動速度",
+        "text": "user_orbitspeed",
         "type": "slider",
         "value": 30,
         "min": 5,
@@ -200,18 +206,27 @@
       },
       "orbittaskbar": {
         "order": 14,
-        "text": "任务栏避让 / Taskbar clearance / タスクバー回避",
+        "text": "user_orbittaskbar",
         "type": "combo",
         "value": "auto",
         "options": [
-          { "value": "auto", "label": "自动 / Auto / 自動" },
-          { "value": "manual", "label": "手动 / Manual / 手動" },
-          { "value": "off", "label": "关闭 / Off / オフ" }
+          {
+            "value": "auto",
+            "label": "user_orbittaskbar_auto"
+          },
+          {
+            "value": "manual",
+            "label": "user_orbittaskbar_manual"
+          },
+          {
+            "value": "off",
+            "label": "user_orbittaskbar_off"
+          }
         ]
       },
       "orbitinset": {
         "order": 15,
-        "text": "手动避让高度 / Manual clearance (px) / 手動の余白",
+        "text": "user_orbitinset",
         "type": "slider",
         "value": 48,
         "min": 0,
@@ -219,27 +234,185 @@
       },
       "orbitstars": {
         "order": 12,
-        "text": "星空 / Stars / 星空",
+        "text": "user_orbitstars",
         "type": "combo",
-        "value": "auto",
+        "value": "cinematic",
         "options": [
           {
             "value": "auto",
-            "label": "跟随摄影模式 / Auto / 撮影モードに連動"
+            "label": "user_orbitstars_auto"
           },
           {
             "value": "realistic",
-            "label": "真实 / Realistic / リアル"
+            "label": "user_orbitstars_realistic"
           },
           {
             "value": "cinematic",
-            "label": "电影 / Cinematic / シネマ"
+            "label": "user_orbitstars_cinematic"
           },
           {
             "value": "deep",
-            "label": "深空 / Deep space / 深宇宙"
+            "label": "user_orbitstars_deep"
           }
         ]
+      },
+      "orbithelp": {
+        "order": 16,
+        "type": "text",
+        "value": false,
+        "text": "user_orbithelp"
+      }
+    },
+    "localization": {
+      "en-us": {
+        "user_orbitsetup": "Earth, clock and globe work without setup. Select Demo to preview the gauges.",
+        "user_orbittelemetry": "Telemetry",
+        "user_orbittelemetry_live": "Local",
+        "user_orbittelemetry_demo": "Demo",
+        "user_orbitquality": "Quality",
+        "user_orbitquality_atlas": "Atlas",
+        "user_orbitquality_balanced": "Balanced",
+        "user_orbitquality_ultra": "Ultra",
+        "user_orbitmotion": "Background FPS",
+        "user_orbitmotion_auto": "Auto",
+        "user_orbitmotion_static": "Still",
+        "user_orbitmotion_5": "5 FPS",
+        "user_orbitmotion_10": "10 FPS",
+        "user_orbitmotion_15": "15 FPS",
+        "user_orbitmotion_30": "30 FPS",
+        "user_orbitphoto": "Photography",
+        "user_orbitphoto_realistic": "Realistic",
+        "user_orbitphoto_cinematic": "Cinematic",
+        "user_orbitlens": "Lens",
+        "user_orbitlens_0": "Original 60°",
+        "user_orbitlens_28": "28 mm",
+        "user_orbitlens_35": "35 mm",
+        "user_orbitlens_45": "45 mm",
+        "user_orbitlens_58": "58 mm",
+        "user_orbitlens_85": "85 mm",
+        "user_orbitlens_170": "170 mm",
+        "user_orbithorizon": "Horizon offset (%)",
+        "user_orbityaw": "Yaw (°)",
+        "user_orbitroll": "Roll (°)",
+        "user_orbitgrade": "Color grade",
+        "user_orbitgrade_auto": "Auto",
+        "user_orbitgrade_neutral": "Neutral",
+        "user_orbitgrade_film": "Film",
+        "user_orbitgrade_soft": "Soft",
+        "user_orbitexposure": "Exposure (EV × 100)",
+        "user_orbitglare": "Lens glare (%)",
+        "user_orbitspeed": "Flyover speed (°/s)",
+        "user_orbittaskbar": "Taskbar clearance",
+        "user_orbittaskbar_auto": "Auto",
+        "user_orbittaskbar_manual": "Manual",
+        "user_orbittaskbar_off": "Off",
+        "user_orbitinset": "Manual clearance (px)",
+        "user_orbitstars": "Stars",
+        "user_orbitstars_auto": "Auto",
+        "user_orbitstars_realistic": "Realistic",
+        "user_orbitstars_cinematic": "Cinematic",
+        "user_orbitstars_deep": "Deep space",
+        "user_orbithelp": "<b>Optional local monitoring</b><br>When available, get Orbit.Monitor.Setup.exe from Antknt47/AntDesk-Orbit releases on GitHub. Admin approval installs an automatic service and the PawnIO driver if needed. Readings stay on this PC. Gauges hide when disconnected.<br>Remove Orbit Monitor in Windows Settings → Apps. The shared driver stays installed."
+      },
+      "zh-chs": {
+        "user_orbitsetup": "无需安装即可使用地球、时钟和地球仪。选择「演示」预览仪表。",
+        "user_orbittelemetry": "监控数据",
+        "user_orbittelemetry_live": "本机",
+        "user_orbittelemetry_demo": "演示",
+        "user_orbitquality": "图像质量",
+        "user_orbitquality_atlas": "星图 · 省电",
+        "user_orbitquality_balanced": "均衡",
+        "user_orbitquality_ultra": "电影",
+        "user_orbitmotion": "背景帧率",
+        "user_orbitmotion_auto": "自动",
+        "user_orbitmotion_static": "静态",
+        "user_orbitmotion_5": "5 FPS",
+        "user_orbitmotion_10": "10 FPS",
+        "user_orbitmotion_15": "15 FPS",
+        "user_orbitmotion_30": "30 FPS",
+        "user_orbitphoto": "摄影模式",
+        "user_orbitphoto_realistic": "真实摄影",
+        "user_orbitphoto_cinematic": "电影摄影",
+        "user_orbitlens": "镜头",
+        "user_orbitlens_0": "原始",
+        "user_orbitlens_28": "28 mm",
+        "user_orbitlens_35": "35 mm",
+        "user_orbitlens_45": "45 mm",
+        "user_orbitlens_58": "58 mm",
+        "user_orbitlens_85": "85 mm",
+        "user_orbitlens_170": "170 mm",
+        "user_orbithorizon": "地平线偏移 (%)",
+        "user_orbityaw": "偏航 (°)",
+        "user_orbitroll": "横滚 (°)",
+        "user_orbitgrade": "调色",
+        "user_orbitgrade_auto": "跟随摄影模式",
+        "user_orbitgrade_neutral": "中性",
+        "user_orbitgrade_film": "电影",
+        "user_orbitgrade_soft": "柔光",
+        "user_orbitexposure": "背景曝光 (EV × 100)",
+        "user_orbitglare": "镜头眩光 (%)",
+        "user_orbitspeed": "变轨速度 (°/s)",
+        "user_orbittaskbar": "任务栏避让",
+        "user_orbittaskbar_auto": "自动",
+        "user_orbittaskbar_manual": "手动",
+        "user_orbittaskbar_off": "关闭",
+        "user_orbitinset": "手动避让高度 (px)",
+        "user_orbitstars": "星空",
+        "user_orbitstars_auto": "跟随摄影模式",
+        "user_orbitstars_realistic": "真实",
+        "user_orbitstars_cinematic": "电影",
+        "user_orbitstars_deep": "深空",
+        "user_orbithelp": "<b>可选本机监控</b><br>配套程序发布后，可从 GitHub 的 Antknt47/AntDesk-Orbit 发行页获取 Orbit.Monitor.Setup.exe。管理员确认后安装自启服务，并按需安装 PawnIO 驱动。读数仅在本机处理。服务未连接时仪表隐藏。<br>卸载请在 Windows 设置 → 应用中移除 Orbit Monitor。共享驱动会保留。"
+      },
+      "ja-jp": {
+        "user_orbitsetup": "地球の映像、時計、地球儀はそのまま使えます。「デモ」で計器を試せます。",
+        "user_orbittelemetry": "計測データ",
+        "user_orbittelemetry_live": "この PC",
+        "user_orbittelemetry_demo": "デモ",
+        "user_orbitquality": "画質",
+        "user_orbitquality_atlas": "省電力",
+        "user_orbitquality_balanced": "標準",
+        "user_orbitquality_ultra": "シネマ",
+        "user_orbitmotion": "背景 FPS",
+        "user_orbitmotion_auto": "自動",
+        "user_orbitmotion_static": "静止",
+        "user_orbitmotion_5": "5 FPS",
+        "user_orbitmotion_10": "10 FPS",
+        "user_orbitmotion_15": "15 FPS",
+        "user_orbitmotion_30": "30 FPS",
+        "user_orbitphoto": "撮影モード",
+        "user_orbitphoto_realistic": "リアル",
+        "user_orbitphoto_cinematic": "シネマ",
+        "user_orbitlens": "レンズ",
+        "user_orbitlens_0": "標準 60°",
+        "user_orbitlens_28": "28 mm",
+        "user_orbitlens_35": "35 mm",
+        "user_orbitlens_45": "45 mm",
+        "user_orbitlens_58": "58 mm",
+        "user_orbitlens_85": "85 mm",
+        "user_orbitlens_170": "170 mm",
+        "user_orbithorizon": "地平線の移動 (%)",
+        "user_orbityaw": "水平回転 (°)",
+        "user_orbitroll": "傾き (°)",
+        "user_orbitgrade": "色調",
+        "user_orbitgrade_auto": "撮影モードに連動",
+        "user_orbitgrade_neutral": "ニュートラル",
+        "user_orbitgrade_film": "フィルム",
+        "user_orbitgrade_soft": "ソフト",
+        "user_orbitexposure": "背景露出 (EV × 100)",
+        "user_orbitglare": "フレア (%)",
+        "user_orbitspeed": "移動速度 (°/s)",
+        "user_orbittaskbar": "タスクバー回避",
+        "user_orbittaskbar_auto": "自動",
+        "user_orbittaskbar_manual": "手動",
+        "user_orbittaskbar_off": "オフ",
+        "user_orbitinset": "手動の余白 (px)",
+        "user_orbitstars": "星空",
+        "user_orbitstars_auto": "撮影モードに連動",
+        "user_orbitstars_realistic": "リアル",
+        "user_orbitstars_cinematic": "シネマ",
+        "user_orbitstars_deep": "深宇宙",
+        "user_orbithelp": "<b>任意のローカル計測</b><br>公開後、GitHub の Antknt47/AntDesk-Orbit のリリースから Orbit.Monitor.Setup.exe を入手します。管理者の承認後、自動起動サービスと必要に応じて PawnIO ドライバーを導入します。計測値はこの PC 内で処理され、未接続時は計器が隠れます。<br>Windows の設定 → アプリから Orbit Monitor を削除できます。共有ドライバーは残ります。"
       }
     }
   }
