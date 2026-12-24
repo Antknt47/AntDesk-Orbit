@@ -61,6 +61,10 @@ en.Reboot=Restart Windows when convenient to finish setting up PawnIO.
 zh.Reboot=请在方便时重启 Windows 以完成 PawnIO 安装。
 ja.Reboot=PawnIO のインストールを完了するには、後で Windows を再起動してください。
 
+[InstallDelete]
+; Remove only the version-specific diagnostic DLL shipped with Orbit Monitor on .NET 8.
+Type: files; Name: "{app}\mscordaccore_amd64_amd64_8.0.3426.52217.dll"
+
 [Files]
 Source: "{#Payload}\PawnIO_setup.exe"; Flags: dontcopy
 Source: "{#Payload}\*.dll"; DestDir: "{app}"; Flags: ignoreversion

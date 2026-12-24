@@ -64,7 +64,7 @@ npm run preview
 
 打开终端显示的本地地址。构建过程会执行 TypeScript 检查，并将网页应用输出到 `dist/`。开发时可使用 `npm run dev`。
 
-在 Windows x64 上打包两个下载项需要 .NET 8 SDK 或更高版本、PowerShell 7 和 Inno Setup 6.7.3。执行 `npm ci` 后运行 `pwsh -File packaging/release.ps1`。壁纸 ZIP、独立安装器和 SHA-256 校验清单输出到 `publish/releases/`。Wallpaper Engine 项目只需导入解压后的网页文件。请从干净的工作区构建，运行前核对安装器签名或校验值。
+在 Windows x64 上打包两个下载项需要 .NET 10 SDK 或更高版本、PowerShell 7 和 Inno Setup 6.7.3。执行 `npm ci` 后运行 `pwsh -File packaging/release.ps1`。壁纸 ZIP、独立安装器和 SHA-256 校验清单输出到 `publish/releases/`。Wallpaper Engine 项目只需导入解压后的网页文件。请从干净的工作区构建，运行前核对安装器签名或校验值。
 
 ## 许可与署名
 

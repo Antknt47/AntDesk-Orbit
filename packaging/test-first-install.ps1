@@ -38,4 +38,12 @@ $a=Invoke-RestMethod "$base/v1/snapshot" -NoProxy -TimeoutSec 20
 Start-Sleep -Seconds 2
 $b=Invoke-RestMethod "$base/v1/snapshot" -NoProxy -TimeoutSec 20
 if ($b.timestamp -le $a.timestamp -or !$b.values.ram) {throw 'No fresh telemetry'}
+foreach ($origin in 'null','file://','http://127.0.0.1:4173','http://localhost:5173') {
+    $response=Invoke-WebRequest "$base/v1/snapshot" -Headers @{Origin=$origin} -TimeoutSec 10 -NoProxy
+    if ($response.Headers['Access-Control-Allow-Origin'][0] -cne $origin) {throw "Missing allowed origin $origin"}
+}
+foreach ($origin in 'https://example.org','http://localhost:5173/path') {
+    $response=Invoke-WebRequest "$base/v1/snapshot" -Headers @{Origin=$origin} -TimeoutSec 10 -NoProxy -SkipHttpErrorCheck
+    if ($response.StatusCode -ne 403 -or $response.Headers['Access-Control-Allow-Origin']) {throw "Unexpected origin access $origin"}
+}
 $b.values

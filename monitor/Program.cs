@@ -4,7 +4,6 @@ using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.Hardware.Storage;
 
 Directory.SetCurrentDirectory(AppContext.BaseDirectory);
-if (args.Contains("--probe")) Console.OutputEncoding = System.Text.Encoding.UTF8;
 var pc = new Computer {
     IsCpuEnabled = true, IsGpuEnabled = true, IsMemoryEnabled = true,
     IsNetworkEnabled = true, IsStorageEnabled = true
@@ -91,9 +90,11 @@ try
 {
     if (args.Contains("--probe"))
     {
-        Console.WriteLine(Sample());
+        // A hidden WinExe can have redirected stdout without a console code page.
+        using var output = new StreamWriter(Console.OpenStandardOutput(), new System.Text.UTF8Encoding(false)) { AutoFlush = true };
+        output.WriteLine(Sample());
         await Task.Delay(1100);
-        Console.WriteLine(Sample());
+        output.WriteLine(Sample());
         return;
     }
 
@@ -117,9 +118,10 @@ try
         var origin = ctx.Request.Headers.Origin.ToString();
         if (origin.Length > 0)
         {
+            // Wallpaper Engine uses opaque or file origins. Restrict HTTP previews to exact loopback origins.
             if (origin != "null" && origin != "file://" &&
                 !(Uri.TryCreate(origin,UriKind.Absolute,out var uri) && uri.Scheme == "http" &&
-                  uri.Host is "127.0.0.1" or "localhost")) return Results.StatusCode(403);
+                  (uri.Host is "127.0.0.1" or "localhost") && origin == uri.GetLeftPart(UriPartial.Authority))) return Results.StatusCode(403);
             ctx.Response.Headers.AccessControlAllowOrigin = origin;
         }
         ctx.Response.Headers.CacheControl = "no-store";

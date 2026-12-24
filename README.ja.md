@@ -64,7 +64,7 @@ npm run preview
 
 ターミナルに表示されたローカル URL を開きます。ビルド時に TypeScript の型チェックが実行され、Web アプリが `dist/` に出力されます。開発時は `npm run dev` を使います。
 
-Windows x64 で両方の配布物を作成するには .NET 8 SDK 以降、PowerShell 7、Inno Setup 6.7.3 が必要です。`npm ci` の後で `pwsh -File packaging/release.ps1` を実行します。壁紙 ZIP、個別のインストーラー、SHA-256 チェックサムが `publish/releases/` に出力されます。Wallpaper Engine には展開した Web ファイルだけを読み込みます。クリーンな作業ツリーからビルドし、実行前に署名またはチェックサムを確認してください。
+Windows x64 で両方の配布物を作成するには .NET 10 SDK 以降、PowerShell 7、Inno Setup 6.7.3 が必要です。`npm ci` の後で `pwsh -File packaging/release.ps1` を実行します。壁紙 ZIP、個別のインストーラー、SHA-256 チェックサムが `publish/releases/` に出力されます。Wallpaper Engine には展開した Web ファイルだけを読み込みます。クリーンな作業ツリーからビルドし、実行前に署名またはチェックサムを確認してください。
 
 ## ライセンスとクレジット
 

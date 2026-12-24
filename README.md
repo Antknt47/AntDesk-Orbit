@@ -64,7 +64,7 @@ npm run preview
 
 Open the local URL printed in the terminal. The build runs TypeScript checks and writes the web app to `dist/`. For development, use `npm run dev`.
 
-To package both downloads on Windows x64, install the .NET 8 SDK or later, PowerShell 7 and Inno Setup 6.7.3. Run `pwsh -File packaging/release.ps1` after `npm ci`. The wallpaper ZIP, separate installer and SHA-256 checksums are written to `publish/releases/`. Only the extracted web files belong in the Wallpaper Engine project. Build from a clean working tree and verify the installer signature or checksum before running it.
+To package both downloads on Windows x64, install the .NET 10 SDK or later, PowerShell 7 and Inno Setup 6.7.3. Run `pwsh -File packaging/release.ps1` after `npm ci`. The wallpaper ZIP, separate installer and SHA-256 checksums are written to `publish/releases/`. Only the extracted web files belong in the Wallpaper Engine project. Build from a clean working tree and verify the installer signature or checksum before running it.
 
 ## License and credits
 
