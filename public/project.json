@@ -1,0 +1,246 @@
+{
+  "title": "AntDesk-Orbit",
+  "description": "Orbit desktop with local PC telemetry and an optional demo mode.",
+  "type": "web",
+  "file": "index.html",
+  "visibility": "private",
+  "general": {
+    "properties": {
+      "orbitsetup": {
+        "order": 0,
+        "type": "text",
+        "text": "<b>Orbit.Monitor.Setup.exe</b><br>可选监控服务，缺少 PawnIO 驱动时一并安装。<br>Optional monitoring service. Includes the PawnIO driver if missing.<br>任意の監視サービスです。PawnIO ドライバーがない場合は同時にインストールします。",
+        "value": false
+      },
+      "orbittelemetry": {
+        "order": 1,
+        "text": "监控数据 / Telemetry / 計測データ",
+        "type": "combo",
+        "value": "live",
+        "options": [
+          { "value": "live", "label": "本机 / Local / この PC" },
+          { "value": "demo", "label": "演示 / Demo / デモ" }
+        ]
+      },
+      "orbitquality": {
+        "order": 2,
+        "text": "图像质量 / Quality / 画質",
+        "type": "combo",
+        "value": "balanced",
+        "options": [
+          {
+            "value": "atlas",
+            "label": "星图 · 省电 / Atlas / 省電力"
+          },
+          {
+            "value": "balanced",
+            "label": "均衡 / Balanced / 標準"
+          },
+          {
+            "value": "ultra",
+            "label": "电影 / Ultra / シネマ"
+          }
+        ]
+      },
+      "orbitmotion": {
+        "order": 3,
+        "text": "背景帧率 / Background FPS / 背景 FPS",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "自动 / Auto / 自動"
+          },
+          {
+            "value": "static",
+            "label": "静态 / Still / 静止"
+          },
+          {
+            "value": "5",
+            "label": "5 FPS"
+          },
+          {
+            "value": "10",
+            "label": "10 FPS"
+          },
+          {
+            "value": "15",
+            "label": "15 FPS"
+          },
+          {
+            "value": "30",
+            "label": "30 FPS"
+          }
+        ]
+      },
+      "orbitphoto": {
+        "order": 4,
+        "text": "摄影模式 / Photography / 撮影モード",
+        "type": "combo",
+        "value": "realistic",
+        "options": [
+          {
+            "value": "realistic",
+            "label": "真实摄影 / Realistic / リアル"
+          },
+          {
+            "value": "cinematic",
+            "label": "电影摄影 / Cinematic / シネマ"
+          }
+        ]
+      },
+      "orbitlens": {
+        "order": 5,
+        "text": "镜头 / Lens / レンズ",
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "value": "0",
+            "label": "原始 / Original 60° / 標準 60°"
+          },
+          {
+            "value": "28",
+            "label": "28 mm"
+          },
+          {
+            "value": "35",
+            "label": "35 mm"
+          },
+          {
+            "value": "45",
+            "label": "45 mm"
+          },
+          {
+            "value": "58",
+            "label": "58 mm"
+          },
+          {
+            "value": "85",
+            "label": "85 mm"
+          },
+          {
+            "value": "170",
+            "label": "170 mm"
+          }
+        ]
+      },
+      "orbithorizon": {
+        "order": 6,
+        "text": "地平线偏移 / Horizon offset (%) / 地平線の移動",
+        "type": "slider",
+        "value": 0,
+        "min": -15,
+        "max": 15
+      },
+      "orbityaw": {
+        "order": 7,
+        "text": "偏航 / Yaw (°) / 水平回転",
+        "type": "slider",
+        "value": 0,
+        "min": -30,
+        "max": 30
+      },
+      "orbitroll": {
+        "order": 8,
+        "text": "横滚 / Roll (°) / 傾き",
+        "type": "slider",
+        "value": 0,
+        "min": -5,
+        "max": 5
+      },
+      "orbitgrade": {
+        "order": 9,
+        "text": "调色 / Color grade / 色調",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "跟随摄影模式 / Auto / 撮影モードに連動"
+          },
+          {
+            "value": "neutral",
+            "label": "中性 / Neutral / ニュートラル"
+          },
+          {
+            "value": "film",
+            "label": "电影 / Film / フィルム"
+          },
+          {
+            "value": "soft",
+            "label": "柔光 / Soft / ソフト"
+          }
+        ]
+      },
+      "orbitexposure": {
+        "order": 10,
+        "text": "背景曝光 / Exposure (EV × 100) / 背景露出",
+        "type": "slider",
+        "value": 0,
+        "min": -100,
+        "max": 50
+      },
+      "orbitglare": {
+        "order": 11,
+        "text": "镜头眩光 / Lens glare (%) / フレア",
+        "type": "slider",
+        "value": 100,
+        "min": 0,
+        "max": 150
+      },
+      "orbitspeed": {
+        "order": 13,
+        "text": "变轨速度 / Flyover speed (°/s) / 移動速度",
+        "type": "slider",
+        "value": 30,
+        "min": 5,
+        "max": 90
+      },
+      "orbittaskbar": {
+        "order": 14,
+        "text": "任务栏避让 / Taskbar clearance / タスクバー回避",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "value": "auto", "label": "自动 / Auto / 自動" },
+          { "value": "manual", "label": "手动 / Manual / 手動" },
+          { "value": "off", "label": "关闭 / Off / オフ" }
+        ]
+      },
+      "orbitinset": {
+        "order": 15,
+        "text": "手动避让高度 / Manual clearance (px) / 手動の余白",
+        "type": "slider",
+        "value": 48,
+        "min": 0,
+        "max": 160
+      },
+      "orbitstars": {
+        "order": 12,
+        "text": "星空 / Stars / 星空",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "跟随摄影模式 / Auto / 撮影モードに連動"
+          },
+          {
+            "value": "realistic",
+            "label": "真实 / Realistic / リアル"
+          },
+          {
+            "value": "cinematic",
+            "label": "电影 / Cinematic / シネマ"
+          },
+          {
+            "value": "deep",
+            "label": "深空 / Deep space / 深宇宙"
+          }
+        ]
+      }
+    }
+  }
+}

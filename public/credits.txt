@@ -1,0 +1,64 @@
+HYG v4.1 — David Nash / Astronexus
+https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+The catalog subset in src/stars.json excludes the Sun, selects V magnitude <= 6.5,
+retains HYG ID, J2000 coordinates, V magnitude and B-V, and rounds coordinates.
+The adapted data (8,920 stars) is licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Blue Marble: Next Generation Base Map — NASA Earth Observatory, Reto Stöckli
+June 2004, 5400 x 2700, historical composite without added relief shading.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/june/world.200406.3x5400x2700.jpg
+
+NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model.
+NOAA National Centers for Environmental Information. https://doi.org/10.25921/fd45-gt74
+Accessed 2026-12-24. CC0 1.0. The 60 arc-second surface grid was converted to
+local east/north slope components and a compressed sea-depth channel.
+https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/
+
+Natural Earth, public domain. 1:10 million land and lakes rasterized to a signed distance field.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/
+
+Black Marble 2016 — NASA Earth Observatory, Suomi NPP VIIRS
+3 km grayscale composite. Used as an emission mask with simulated warm colors.
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144897/BlackMarble_2016_3km_gray.jpg
+
+Earth Clouds — Solar System Scope, CC BY 4.0
+8K coverage map partitioned into simulated cloud shells for directional lighting and projected shadows.
+https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+
+/**
+    @preserve
+
+    Astronomy library for JavaScript (browser and Node.js).
+    https://github.com/cosinekitty/astronomy
+
+    MIT License
+
+    Copyright (c) 2019-2023 Don Cross <cosinekitty@gmail.com>
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+*/
+
+Rajdhani Medium and SemiBold — Indian Type Foundry
+Bundled Latin WOFF2 fonts via Fontsource. SIL Open Font License 1.1.
+See OFL-Rajdhani.txt. Blender fonts are not distributed.

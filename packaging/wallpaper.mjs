@@ -1,0 +1,34 @@
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const read = file => new TextDecoder('utf8',{fatal:true}).decode(readFileSync(file));
+const root = 'dist';
+const project = JSON.parse(read(join(root,'project.json')));
+assert.equal(project.type,'web');
+assert.equal(project.file,'index.html');
+assert.equal(project.visibility,'private');
+const parts = ['AntDesk-Orbit | Third-party notices'];
+for (const name of ['react','react-dom','scheduler']) {
+  const dir = join('node_modules',name);
+  const {version} = JSON.parse(read(join(dir,'package.json')));
+  parts.push(name+' '+version,read(join(dir,'LICENSE')));
+}
+parts.push('Material UI',read('LICENSE-MUI.txt'),'Assets and astronomy',read('public/credits.txt'),
+  'Rajdhani',read('public/OFL-Rajdhani.txt'));
+writeFileSync(join(root,'THIRD_PARTY_NOTICES.txt'),parts.join('\n\n').replace(/\r\n/g,'\n'));
+
+const allowed = ['assets','project.json','index.html','credits.txt','OFL-Rajdhani.txt','THIRD_PARTY_NOTICES.txt'];
+assert.deepEqual(readdirSync(root).sort(),allowed.sort());
+const assets = readdirSync(join(root,'assets'));
+const code = [read(join(root,project.file))];
+for (const file of assets) {
+  assert.match(file,/^[\w-]+\.(js|css|jpg|png|woff2)$/);
+  const full = join(root,'assets',file);
+  assert.ok(statSync(full).isFile() && statSync(full).size>0,file);
+  if (/\.(js|css)$/.test(file)) code.push(read(full));
+}
+const bundle = code.join('\n');
+for (const file of assets) assert.ok(bundle.includes(file),file);
+assert.doesNotMatch(bundle,/[A-Z]:[\\/]+(?:Users|Steam)[\\/]|-----BEGIN .*PRIVATE KEY-----/i);
+console.log('Web package verified:',assets.length,'assets and bundled notices.');
