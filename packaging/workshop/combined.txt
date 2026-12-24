@@ -1,0 +1,24 @@
+Orbit — Earth from Space & System Monitor
+
+[b]English[/b]
+Orbit takes you 400 km above Earth, from sunrise to city lights. Drag the globe to travel, unlock it to rotate the orbit, or click the dot to reverse. Try 28 mm and 85 mm. Full Earth rendering requires WebGL 2. Weather is simulated.
+
+Earth, the clock and globe work offline. Telemetry → Demo previews simulated gauges. For live CPU, GPU, memory and network readings, install Orbit Monitor separately and select Local. Gauges hide when disconnected. Sensor support varies.
+
+[b]简体中文[/b]
+从 400 公里高空飞过日出与城市灯火。拖动地球仪沿轨道移动，解锁后可旋转轨道，点击圆点可反向飞行。试试 28 mm 广角与 85 mm 长焦。完整地球画面需要 WebGL 2，天气为模拟效果。
+
+地球、时钟与地球仪可离线使用。「监控数据 → 演示」显示模拟读数。查看真实 CPU、GPU、内存与网速需另装 Orbit Monitor 并选择「本机」。断开连接时仪表隐藏，可用指标因硬件而异。
+
+[b]日本語[/b]
+高度 400 km から朝日や夜の街を眺める壁紙です。地球儀をドラッグして移動し、ロックを解除して軌道を回転できます。現在位置の点をクリックすると進行方向が反転します。28 mm と 85 mm の画角もお試しください。地球の詳細な描画には WebGL 2 が必要です。気象はシミュレーションです。
+
+地球の映像、時計、地球儀はオフラインで使えます。「計測データ → デモ」では模擬データを表示します。CPU・GPU、メモリ、通信速度の実測には Orbit Monitor を別途導入し、「この PC」を選びます。未接続時は計器が隠れます。対応項目は機器によって異なります。
+
+[b]Orbit Monitor · Windows 10/11 x64[/b]
+Check Releases for Orbit.Monitor.Setup.exe. Administrator approval installs an automatic Windows service and PawnIO if needed. Readings stay on this PC and can be read by local apps. Uninstalling Orbit Monitor leaves the shared driver installed.
+请在发行页确认安装包是否已发布。管理员确认后安装自启服务及所需的 PawnIO 驱动。数据仅在本机处理，其他本机应用可读取。卸载监控程序后共享驱动保留。
+配布状況はリリースページでご確認ください。管理者の承認後、自動起動サービスと必要に応じて PawnIO を導入します。計測値は PC 内で処理され、他のローカルアプリも読み取れます。アンインストール後も共有ドライバーは残ります。
+
+AntDesk-Orbit · Antknt47
+https://github.com/Antknt47/AntDesk-Orbit/releases

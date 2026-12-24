@@ -1,6 +1,8 @@
 {
-  "title": "Orbit — Orbital Earth & System Monitor",
-  "description": "A simulated Earth orbit with an interactive globe and clock. Optional hardware gauges use Orbit Monitor or labeled demo readings.",
+  "title": "Orbit — Earth from Space & System Monitor",
+  "description": "Watch the Sun rise over the Pacific, follow cloud shadows across the ocean, then look down on city lights after dark. Orbit pairs a simulated flight 400 km above Earth with a mission control dashboard.\n\nEarth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.\n\nFly your own orbit\nDrag the globe to travel along the orbit. Unlock it to turn the orbital plane with the camera. Click the position dot to reverse your flight and view, or use the upper-right arrow to reset.\n\nChoose your view\nTry 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.\n\nOptional local monitoring\nThe live gauges shown here require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.\n\nSetup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.\n\nAntDesk-Orbit · Antknt47\nhttps://github.com/Antknt47/AntDesk-Orbit/releases",
+  "contentrating": "Everyone",
+  "tags": ["Technology"],
   "type": "web",
   "file": "index.html",
   "preview": "preview.gif",
