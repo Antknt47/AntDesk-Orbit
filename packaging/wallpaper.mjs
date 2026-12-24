@@ -7,6 +7,12 @@ const root = 'dist';
 const project = JSON.parse(read(join(root,'project.json')));
 assert.equal(project.type,'web');
 assert.equal(project.file,'index.html');
+assert.equal(project.preview,'preview.gif');
+const cover = readFileSync(join(root,project.preview));
+assert.equal(cover.toString('ascii',0,6),'GIF89a');
+assert.equal(cover.readUInt16LE(6),256);
+assert.equal(cover.readUInt16LE(8),256);
+assert(cover.length < 1000000);
 assert.equal(project.visibility,'private');
 const { properties, localization } = project.general;
 const tokens = Object.values(properties).flatMap(p => [p.text,...(p.options ?? []).map(o => o.label)]);
@@ -34,7 +40,7 @@ writeFileSync(join(root,'THIRD_PARTY_NOTICES.txt'),parts.join('\n\n').replace(/\
 
 const legal = ['LICENSE','NOTICE'];
 for (const file of legal) copyFileSync(file,join(root,file));
-const allowed = [...legal,'assets','project.json','index.html','credits.txt','OFL-Rajdhani.txt','THIRD_PARTY_NOTICES.txt'];
+const allowed = [...legal,project.preview,'assets','project.json','index.html','credits.txt','OFL-Rajdhani.txt','THIRD_PARTY_NOTICES.txt'];
 assert.deepEqual(readdirSync(root).sort(),allowed.sort());
 const assets = readdirSync(join(root,'assets'));
 const code = [read(join(root,project.file))];

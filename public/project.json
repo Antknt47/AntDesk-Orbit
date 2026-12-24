@@ -3,6 +3,7 @@
   "description": "A simulated Earth orbit with an interactive globe and clock. Optional hardware gauges use Orbit Monitor or labeled demo readings.",
   "type": "web",
   "file": "index.html",
+  "preview": "preview.gif",
   "visibility": "private",
   "general": {
     "properties": {
