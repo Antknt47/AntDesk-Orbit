@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const read = file => new TextDecoder('utf8',{fatal:true}).decode(readFileSync(file));
 const root = 'dist';
 const project = JSON.parse(read(join(root,'project.json')));
+assert.doesNotMatch(JSON.stringify(project),/orbitpilot|localpilot/i,'Debug controls in release project');
 assert.equal(project.type,'web');
 assert.equal(project.file,'index.html');
 assert.equal(project.preview,'preview.gif');
@@ -22,7 +23,7 @@ for (const lang of ['en-us','zh-chs','ja-jp']) {
     assert(localization[lang][key]?.trim(),lang+' missing '+key);
   }
 }
-for (const [key,value] of Object.entries({quality:'balanced',photo:'cinematic',lens:'35',grade:'film',
+for (const [key,value] of Object.entries({route:'cities',language:'auto',quality:'balanced',photo:'cinematic',lens:'35',grade:'film',
   stars:'cinematic',taskbar:'auto',motion:'auto',telemetry:'live'})) {
   const property = properties['orbit'+key];
   assert.equal(property.value,value);
@@ -51,6 +52,7 @@ for (const file of assets) {
   if (/\.(js|css)$/.test(file)) code.push(read(full));
 }
 const bundle = code.join('\n');
+assert.doesNotMatch(bundle,/orbitpilot|localpilot|disabled-pilot/i,'Debug controls in release assets');
 for (const file of assets) assert.ok(bundle.includes(file),file);
 assert.doesNotMatch(bundle,/[A-Z]:[\\/]+(?:Users|Steam)[\\/]|-----BEGIN .*PRIVATE KEY-----/i);
 console.log('Web package verified:',assets.length,'assets and bundled notices.');

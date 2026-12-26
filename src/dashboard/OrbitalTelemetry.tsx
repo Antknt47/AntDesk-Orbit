@@ -6,14 +6,22 @@ import { getValidValue } from '../telemetry-utils';
 import { typography } from '../typeface';
 import { Digits, Reading } from '../typeface/Digits';
 import { palette } from '../palette';
+import type { Language } from '../quality';
 import { Navigator } from './Navigator';
 
 const clock = new Intl.DateTimeFormat('en-US', {
   hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
 });
-const date = new Intl.DateTimeFormat('en-US', {
+const labels = {
+  en:{demo:'SIMULATED',down:'DOWN',up:'UP',temp:'TEMP',power:'POWER'},
+  zh:{demo:'模拟数据',down:'下行',up:'上行',temp:'温度',power:'功耗'},
+  ja:{demo:'シミュレーション',down:'受信',up:'送信',temp:'温度',power:'消費電力'}
+};
+const dateFormat = (locale:string) => new Intl.DateTimeFormat(locale, {
   weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
 });
+
+const dates = {en:dateFormat('en-US'),zh:dateFormat('zh-CN'),ja:dateFormat('ja-JP')};
 
 function Transfer({rate}:{rate:number}) {
   const beam=useRef<SVGPathElement>(null);
@@ -53,10 +61,10 @@ function Memory({name,used,total,timestamp}:{
   </div>;
 }
 
-interface Props { now: number; data: Snapshot; sky: React.ReactNode; badge: string }
+interface Props { now: number; data: Snapshot; sky: React.ReactNode; language: Language; offline: boolean; demo: boolean }
 
-export function OrbitalTelemetry({ now, data, sky, badge }: Props) {
-  const offline = badge==='OFFLINE';
+export function OrbitalTelemetry({ now, data, sky, language, offline, demo }: Props) {
+  const words = labels[language];
   const read = (key: Metric) => getValidValue(data, key, now);
   const detail = (key: Metric, label: string) => {
     const value = read(key);
@@ -74,28 +82,28 @@ export function OrbitalTelemetry({ now, data, sky, badge }: Props) {
   };
   return <main style={{ ...typography.surface, color: palette.text }}>
     {sky}
-    {!offline && badge && <aside>{badge}</aside>}
+    {!offline && demo && <aside>{words.demo}</aside>}
     <footer className={offline?'orbit-only':undefined}>
       <section className="system">
         <header>
           <time data-testid="clock" style={{ textShadow: palette.shadow }}><Digits text={clock.format(now)} /></time>
-          <div data-testid="date">{date.format(now)}</div>
+          <div data-testid="date">{dates[language].format(now)}</div>
         </header>
         {!offline && <div className="details">
-          {detail('down', 'DOWN')}{detail('up', 'UP')}{detail('ssdTemp', 'SSD')}
+          {detail('down', words.down)}{detail('up', words.up)}{detail('ssdTemp', 'SSD')}
         </div>}
       </section>
       {!offline && <div className="processors">
         {(['cpu', 'gpu'] as const).map(key => <section className={key} key={key}>
           <Gauge label={key.toUpperCase()} value={read(key)} timestamp={data[key]?.timestamp} />
           <div className="details">
-            {detail(key === 'cpu' ? 'cpuTemp' : 'gpuTemp', 'TEMP')}
-            {detail(key === 'cpu' ? 'cpuPower' : 'gpuPower', 'POWER')}
+            {detail(key === 'cpu' ? 'cpuTemp' : 'gpuTemp', words.temp)}
+            {detail(key === 'cpu' ? 'cpuPower' : 'gpuPower', words.power)}
           </div>
           <div className="memory">{memory(key==='cpu'?'ram':'vram')}</div>
         </section>)}
       </div>}
-      <Navigator now={now}/>
+      <Navigator lang={language}/>
     </footer>
   </main>;
 }

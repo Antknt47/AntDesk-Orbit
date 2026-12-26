@@ -29,3 +29,6 @@ id_rsa
 id_ecdsa
 id_ed25519
 id_dsa
+
+# Local prototypes and rollback snapshots
+/archive/

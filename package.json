@@ -5,11 +5,12 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --configLoader native",
+    "build:debug": "npm run check && vite build --configLoader native --mode localpilot --base=./",
     "check": "tsc --noEmit",
-    "build": "npm run check && vite build --base=./ && node packaging/wallpaper.mjs",
-    "preview": "vite preview",
-    "test": "npm run build && node tests/preview.mjs"
+    "build": "npm run check && vite build --configLoader native --base=./ && node packaging/wallpaper.mjs",
+    "preview": "vite preview --configLoader native",
+    "test": "npm run build && node tests/sight-script.mjs && node tests/preview.mjs"
   },
   "dependencies": {
     "@fontsource/rajdhani": "^5.3.1",

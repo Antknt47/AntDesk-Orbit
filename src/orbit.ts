@@ -26,7 +26,7 @@ const cosDip = radius / distance;
 export const periodMs = 2000 * Math.PI * Math.sqrt(distance ** 3 / 398600.4418);
 const epoch = Date.UTC(2026, 11, 23, 10, 23, 45);
 
-const phaseAt = (utcMs:number) => ((utcMs - epoch) % periodMs) * 2 * Math.PI / periodMs;
+export const phaseAt = (utcMs:number) => ((utcMs - epoch) % periodMs) * 2 * Math.PI / periodMs;
 
 // Mirror orbital time about the instant of reversal, keeping the same ground point.
 export function reversed(state:Flight, utcMs:number):Flight {

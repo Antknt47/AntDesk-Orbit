@@ -15,7 +15,8 @@ The [asset credits](public/credits.txt) record the source URLs, creators and tra
 
 | File | Source and reuse terms |
 | --- | --- |
-| `src/stars.json` | David Nash / Astronexus, [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT). The filtered, rounded catalog of 8,920 stars and its bundled form remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the source, indicate changes and share adaptations of the data under the same terms. |
+| `src/eso0932a.jpg`, `src/sky-atlas.jpg` (reduced, planet-masked panorama), `src/sky-detail.jpg`, `src/sky-peaks.bin` | ESO/S. Brunier, [The Milky Way panorama](https://www.eso.org/public/images/eso0932a/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Orbit derives luminance detail and point-source positions, intensities and colors from the photograph. It masks two fixed planetary images, reprojects and grades the sky, reduces stellar halos and combines the result with catalog stars. |
+| `src/stars.json`, `src/sky-matches.json` (902 HYG indices matched to ESO centroids and local sky colors) | David Nash / Astronexus, [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT). The filtered, rounded catalog of 8,920 stars and its bundled form remain under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit the source, indicate changes and share adaptations of the data under the same terms. |
 | `src/clouds.jpg` | Solar System Scope, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer derives simulated cloud layers from the coverage map. |
 | `src/earth.jpg`, `src/night.jpg` | NASA Earth Observatory, Blue Marble and Black Marble. See the individual image credits and [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). No endorsement is implied. |
 | `src/slopes.png` | NOAA NCEI ETOPO 2022, CC0 1.0. Derived slopes and depth. |

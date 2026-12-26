@@ -1,6 +1,6 @@
 {
   "title": "Orbit — Earth from Space & System Monitor",
-  "description": "Watch the Sun rise over the Pacific, follow cloud shadows across the ocean, then look down on city lights after dark. Orbit pairs a simulated flight 400 km above Earth with a mission control dashboard.\n\nEarth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.\n\nFly your own orbit\nDrag the globe to travel along the orbit. Unlock it to turn the orbital plane with the camera. Click the position dot to reverse your flight and view, or use the upper-right arrow to reset.\n\nChoose your view\nTry 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.\n\nOptional local monitoring\nThe live gauges shown here require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.\n\nSetup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.\n\nThank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.\n\nAntDesk-Orbit · Antknt47\nhttps://github.com/Antknt47/AntDesk-Orbit/releases",
+  "description": "Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens.\n\nEarth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.\n\nFly your own orbit\nDrag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume.\n\nChoose your view\nExtreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language. Try 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.\n\nOptional local monitoring\nLive readings require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.\n\nSetup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.\n\nThank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.\n\nSky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/\n\nAntDesk-Orbit · Antknt47\nhttps://github.com/Antknt47/AntDesk-Orbit/releases",
   "contentrating": "Everyone",
   "tags": ["Technology"],
   "type": "web",
@@ -9,14 +9,38 @@
   "visibility": "private",
   "general": {
     "properties": {
-      "orbitsetup": {
+      "orbitlanguage": {
         "order": 0,
+        "text": "user_orbitlanguage",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "user_orbitlanguage_auto"
+          },
+          {
+            "value": "zh",
+            "label": "user_orbitlanguage_zh"
+          },
+          {
+            "value": "ja",
+            "label": "user_orbitlanguage_ja"
+          },
+          {
+            "value": "en",
+            "label": "user_orbitlanguage_en"
+          }
+        ]
+      },
+      "orbitsetup": {
+        "order": 1,
         "type": "text",
         "text": "user_orbitsetup",
         "value": false
       },
       "orbittelemetry": {
-        "order": 1,
+        "order": 2,
         "text": "user_orbittelemetry",
         "type": "combo",
         "value": "live",
@@ -32,7 +56,7 @@
         ]
       },
       "orbitquality": {
-        "order": 2,
+        "order": 3,
         "text": "user_orbitquality",
         "type": "combo",
         "value": "balanced",
@@ -48,11 +72,15 @@
           {
             "value": "ultra",
             "label": "user_orbitquality_ultra"
+          },
+          {
+            "value": "extreme",
+            "label": "user_orbitquality_extreme"
           }
         ]
       },
       "orbitmotion": {
-        "order": 3,
+        "order": 4,
         "text": "user_orbitmotion",
         "type": "combo",
         "value": "auto",
@@ -84,7 +112,7 @@
         ]
       },
       "orbitphoto": {
-        "order": 4,
+        "order": 5,
         "text": "user_orbitphoto",
         "type": "combo",
         "value": "cinematic",
@@ -100,7 +128,7 @@
         ]
       },
       "orbitlens": {
-        "order": 5,
+        "order": 6,
         "text": "user_orbitlens",
         "type": "combo",
         "value": "35",
@@ -136,7 +164,7 @@
         ]
       },
       "orbithorizon": {
-        "order": 6,
+        "order": 7,
         "text": "user_orbithorizon",
         "type": "slider",
         "value": 0,
@@ -144,7 +172,7 @@
         "max": 15
       },
       "orbityaw": {
-        "order": 7,
+        "order": 8,
         "text": "user_orbityaw",
         "type": "slider",
         "value": 0,
@@ -152,7 +180,7 @@
         "max": 30
       },
       "orbitroll": {
-        "order": 8,
+        "order": 9,
         "text": "user_orbitroll",
         "type": "slider",
         "value": 0,
@@ -160,7 +188,7 @@
         "max": 5
       },
       "orbitgrade": {
-        "order": 9,
+        "order": 10,
         "text": "user_orbitgrade",
         "type": "combo",
         "value": "film",
@@ -184,7 +212,7 @@
         ]
       },
       "orbitexposure": {
-        "order": 10,
+        "order": 11,
         "text": "user_orbitexposure",
         "type": "slider",
         "value": 0,
@@ -192,7 +220,7 @@
         "max": 50
       },
       "orbitglare": {
-        "order": 11,
+        "order": 12,
         "text": "user_orbitglare",
         "type": "slider",
         "value": 100,
@@ -200,7 +228,7 @@
         "max": 150
       },
       "orbitspeed": {
-        "order": 13,
+        "order": 14,
         "text": "user_orbitspeed",
         "type": "slider",
         "value": 30,
@@ -208,7 +236,7 @@
         "max": 90
       },
       "orbittaskbar": {
-        "order": 14,
+        "order": 15,
         "text": "user_orbittaskbar",
         "type": "combo",
         "value": "auto",
@@ -228,7 +256,7 @@
         ]
       },
       "orbitinset": {
-        "order": 15,
+        "order": 16,
         "text": "user_orbitinset",
         "type": "slider",
         "value": 48,
@@ -236,7 +264,7 @@
         "max": 160
       },
       "orbitstars": {
-        "order": 12,
+        "order": 13,
         "text": "user_orbitstars",
         "type": "combo",
         "value": "cinematic",
@@ -259,8 +287,52 @@
           }
         ]
       },
+      "orbitghosts": {
+        "order": 17,
+        "text": "user_orbitghosts",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          {
+            "value": "auto",
+            "label": "user_orbitghosts_auto"
+          },
+          {
+            "value": "off",
+            "label": "user_orbitghosts_off"
+          },
+          {
+            "value": "realistic",
+            "label": "user_orbitghosts_realistic"
+          },
+          {
+            "value": "cinematic",
+            "label": "user_orbitghosts_cinematic"
+          },
+          {
+            "value": "artistic",
+            "label": "user_orbitghosts_artistic"
+          }
+        ]
+      },
+      "orbitroute": {
+        "order": 18,
+        "text": "user_orbitroute",
+        "type": "combo",
+        "value": "cities",
+        "options": [
+          {
+            "value": "cities",
+            "label": "user_orbitroute_cities"
+          },
+          {
+            "value": "classic",
+            "label": "user_orbitroute_classic"
+          }
+        ]
+      },
       "orbithelp": {
-        "order": 16,
+        "order": 19,
         "type": "text",
         "value": false,
         "text": "user_orbithelp"
@@ -268,6 +340,14 @@
     },
     "localization": {
       "en-us": {
+        "user_orbitroute": "Orbit preset",
+        "user_orbitroute_cities": "Default orbit",
+        "user_orbitroute_classic": "Classic orbit",
+        "user_orbitlanguage": "Wallpaper language",
+        "user_orbitlanguage_auto": "Follow system",
+        "user_orbitlanguage_zh": "简体中文",
+        "user_orbitlanguage_ja": "日本語",
+        "user_orbitlanguage_en": "English",
         "user_orbitsetup": "Earth, clock and globe work without setup. Select Demo to preview the gauges.",
         "user_orbittelemetry": "Telemetry",
         "user_orbittelemetry_live": "Local",
@@ -276,6 +356,7 @@
         "user_orbitquality_atlas": "Atlas",
         "user_orbitquality_balanced": "Balanced",
         "user_orbitquality_ultra": "Ultra",
+        "user_orbitquality_extreme": "Extreme · Volumetric clouds",
         "user_orbitmotion": "Background FPS",
         "user_orbitmotion_auto": "Auto",
         "user_orbitmotion_static": "Still",
@@ -310,14 +391,28 @@
         "user_orbittaskbar_manual": "Manual",
         "user_orbittaskbar_off": "Off",
         "user_orbitinset": "Manual clearance (px)",
-        "user_orbitstars": "Stars",
+        "user_orbitstars": "Stars · Extreme © ESO/S. Brunier",
         "user_orbitstars_auto": "Auto",
         "user_orbitstars_realistic": "Realistic",
         "user_orbitstars_cinematic": "Cinematic",
         "user_orbitstars_deep": "Deep space",
-        "user_orbithelp": "<b>Optional local monitoring</b><br>When available, get Orbit.Monitor.Setup.exe from Antknt47/AntDesk-Orbit releases on GitHub. Admin approval installs an automatic service and the PawnIO driver if needed. Readings stay on this PC. Gauges hide when disconnected.<br>Remove Orbit Monitor in Windows Settings → Apps. The shared driver stays installed."
+        "user_orbitghosts": "Lens ghosts",
+        "user_orbitghosts_auto": "Auto",
+        "user_orbitghosts_off": "Off",
+        "user_orbitghosts_realistic": "Realistic",
+        "user_orbitghosts_cinematic": "Cinematic",
+        "user_orbitghosts_artistic": "Artistic",
+        "user_orbithelp": "<b>Optional local monitoring</b><br>Get Orbit.Monitor.Setup.exe from Antknt47/AntDesk-Orbit releases on GitHub. Admin approval installs an automatic service and the PawnIO driver if needed. Readings stay on this PC. Gauges hide when disconnected.<br>Remove Orbit Monitor in Windows Settings → Apps. The shared driver stays installed."
       },
       "zh-chs": {
+        "user_orbitroute": "预设轨道",
+        "user_orbitroute_cities": "默认轨道",
+        "user_orbitroute_classic": "经典轨道",
+        "user_orbitlanguage": "壁纸语言",
+        "user_orbitlanguage_auto": "跟随系统",
+        "user_orbitlanguage_zh": "简体中文",
+        "user_orbitlanguage_ja": "日本語",
+        "user_orbitlanguage_en": "English",
         "user_orbitsetup": "无需安装即可使用地球、时钟和地球仪。选择「演示」预览仪表。",
         "user_orbittelemetry": "监控数据",
         "user_orbittelemetry_live": "本机",
@@ -326,6 +421,7 @@
         "user_orbitquality_atlas": "星图 · 省电",
         "user_orbitquality_balanced": "均衡",
         "user_orbitquality_ultra": "电影",
+        "user_orbitquality_extreme": "Extreme · 体积云",
         "user_orbitmotion": "背景帧率",
         "user_orbitmotion_auto": "自动",
         "user_orbitmotion_static": "静态",
@@ -360,14 +456,28 @@
         "user_orbittaskbar_manual": "手动",
         "user_orbittaskbar_off": "关闭",
         "user_orbitinset": "手动避让高度 (px)",
-        "user_orbitstars": "星空",
+        "user_orbitstars": "星空 · Extreme © ESO/S. Brunier",
         "user_orbitstars_auto": "跟随摄影模式",
         "user_orbitstars_realistic": "真实",
         "user_orbitstars_cinematic": "电影",
         "user_orbitstars_deep": "深空",
-        "user_orbithelp": "<b>可选本机监控</b><br>配套程序发布后，可从 GitHub 的 Antknt47/AntDesk-Orbit 发行页获取 Orbit.Monitor.Setup.exe。管理员确认后安装自启服务，并按需安装 PawnIO 驱动。读数仅在本机处理。服务未连接时仪表隐藏。<br>卸载请在 Windows 设置 → 应用中移除 Orbit Monitor。共享驱动会保留。"
+        "user_orbitghosts": "镜头鬼影",
+        "user_orbitghosts_auto": "跟随摄影模式",
+        "user_orbitghosts_off": "关闭",
+        "user_orbitghosts_realistic": "真实",
+        "user_orbitghosts_cinematic": "电影",
+        "user_orbitghosts_artistic": "艺术强化",
+        "user_orbithelp": "<b>可选本机监控</b><br>可从 GitHub 的 Antknt47/AntDesk-Orbit 发行页获取 Orbit.Monitor.Setup.exe。管理员确认后安装自启服务，并按需安装 PawnIO 驱动。读数仅在本机处理。服务未连接时仪表隐藏。<br>卸载请在 Windows 设置 → 应用中移除 Orbit Monitor。共享驱动会保留。"
       },
       "ja-jp": {
+        "user_orbitroute": "軌道プリセット",
+        "user_orbitroute_cities": "初期軌道",
+        "user_orbitroute_classic": "従来の軌道",
+        "user_orbitlanguage": "壁紙の言語",
+        "user_orbitlanguage_auto": "システムに合わせる",
+        "user_orbitlanguage_zh": "简体中文",
+        "user_orbitlanguage_ja": "日本語",
+        "user_orbitlanguage_en": "English",
         "user_orbitsetup": "地球の映像、時計、地球儀はそのまま使えます。「デモ」で計器を試せます。",
         "user_orbittelemetry": "計測データ",
         "user_orbittelemetry_live": "この PC",
@@ -376,6 +486,7 @@
         "user_orbitquality_atlas": "省電力",
         "user_orbitquality_balanced": "標準",
         "user_orbitquality_ultra": "シネマ",
+        "user_orbitquality_extreme": "Extreme · ボリューム雲",
         "user_orbitmotion": "背景 FPS",
         "user_orbitmotion_auto": "自動",
         "user_orbitmotion_static": "静止",
@@ -410,12 +521,18 @@
         "user_orbittaskbar_manual": "手動",
         "user_orbittaskbar_off": "オフ",
         "user_orbitinset": "手動の余白 (px)",
-        "user_orbitstars": "星空",
+        "user_orbitstars": "星空 · Extreme © ESO/S. Brunier",
         "user_orbitstars_auto": "撮影モードに連動",
         "user_orbitstars_realistic": "リアル",
         "user_orbitstars_cinematic": "シネマ",
         "user_orbitstars_deep": "深宇宙",
-        "user_orbithelp": "<b>任意のローカル計測</b><br>公開後、GitHub の Antknt47/AntDesk-Orbit のリリースから Orbit.Monitor.Setup.exe を入手します。管理者の承認後、自動起動サービスと必要に応じて PawnIO ドライバーを導入します。計測値はこの PC 内で処理され、未接続時は計器が隠れます。<br>Windows の設定 → アプリから Orbit Monitor を削除できます。共有ドライバーは残ります。"
+        "user_orbitghosts": "レンズゴースト",
+        "user_orbitghosts_auto": "撮影モードに連動",
+        "user_orbitghosts_off": "オフ",
+        "user_orbitghosts_realistic": "リアル",
+        "user_orbitghosts_cinematic": "シネマ",
+        "user_orbitghosts_artistic": "アート",
+        "user_orbithelp": "<b>任意のローカル計測</b><br>GitHub の Antknt47/AntDesk-Orbit のリリースから Orbit.Monitor.Setup.exe を入手します。管理者の承認後、自動起動サービスと必要に応じて PawnIO ドライバーを導入します。計測値はこの PC 内で処理され、未接続時は計器が隠れます。<br>Windows の設定 → アプリから Orbit Monitor を削除できます。共有ドライバーは残ります。"
       }
     }
   }

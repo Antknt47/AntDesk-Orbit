@@ -1,30 +1,32 @@
 Orbit — Earth from Space & System Monitor
 
 [b]English[/b]
-Orbit takes you 400 km above Earth, from sunrise to city lights. Drag the globe to travel, unlock it to rotate the orbit, or click the dot to reverse. Try 28 mm and 85 mm. Full Earth rendering requires WebGL 2. Weather is simulated.
+Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens. Drag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume. Extreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language.
 
 Earth, the clock and globe work offline. Telemetry → Demo previews simulated gauges. For live CPU, GPU, memory and network readings, install Orbit Monitor separately and select Local. Gauges hide when disconnected. Sensor support varies.
 
 [b]简体中文[/b]
-从 400 公里高空飞过日出与城市灯火。拖动地球仪沿轨道移动，解锁后可旋转轨道，点击圆点可反向飞行。试试 28 mm 广角与 85 mm 长焦。完整地球画面需要 WebGL 2，天气为模拟效果。
+Orbit 1.1 从太平洋上空启程。沿默认轨道欣赏日出与日落，也可以切回经典轨道。点击取景框，依次前往「黄金日落」「银河」，再就近回到默认轨道。长按 1.5 秒恢复所选轨道和镜头。 拖动地球仪即可接管，点击圆点可反转飞行和观察方向。点击小锁将相机固定在同一地点上空，再次点击继续飞行。 Extreme 画质加入体积云和真实星空摄影。画面语言可跟随系统，或手动选择简体中文、日语和英语。
 
 地球、时钟与地球仪可离线使用。「监控数据 → 演示」显示模拟读数。查看真实 CPU、GPU、内存与网速需另装 Orbit Monitor 并选择「本机」。断开连接时仪表隐藏，可用指标因硬件而异。
 
 [b]日本語[/b]
-高度 400 km から朝日や夜の街を眺める壁紙です。地球儀をドラッグして移動し、ロックを解除して軌道を回転できます。現在位置の点をクリックすると進行方向が反転します。28 mm と 85 mm の画角もお試しください。地球の詳細な描画には WebGL 2 が必要です。気象はシミュレーションです。
+Orbit 1.1 は太平洋上空から出発します。初期軌道で日の出と日没を楽しむほか、従来の軌道も選べます。ファインダーをクリックすると「黄金の夕景」「天の川」の順に移動し、初期軌道の近くの地点に合流します。1.5 秒長押しすると、選択した軌道とレンズに戻ります。 地球儀をドラッグすると手動で操作できます。点をクリックすると進行方向と視線が反転します。鍵でカメラを同じ地点の上空に固定し、もう一度クリックすると飛行を再開します。 Extreme では立体的な雲と実写の星空を楽しめます。表示言語はシステムに合わせるか、日本語、簡体字中国語、英語から選べます。
 
 地球の映像、時計、地球儀はオフラインで使えます。「計測データ → デモ」では模擬データを表示します。CPU・GPU、メモリ、通信速度の実測には Orbit Monitor を別途導入し、「この PC」を選びます。未接続時は計器が隠れます。対応項目は機器によって異なります。
 
 [b]Orbit Monitor · Windows 10/11 x64[/b]
-Check Releases for Orbit.Monitor.Setup.exe. Administrator approval installs an automatic Windows service and PawnIO if needed. Readings stay on this PC and can be read by local apps. Uninstalling Orbit Monitor leaves the shared driver installed.
-请在发行页确认安装包是否已发布。管理员确认后安装自启服务及所需的 PawnIO 驱动。数据仅在本机处理，其他本机应用可读取。卸载监控程序后共享驱动保留。
-配布状況はリリースページでご確認ください。管理者の承認後、自動起動サービスと必要に応じて PawnIO を導入します。計測値は PC 内で処理され、他のローカルアプリも読み取れます。アンインストール後も共有ドライバーは残ります。
+Download from GitHub Releases · Orbit.Monitor.Setup.exe. Administrator approval installs an automatic Windows service and PawnIO if needed. Readings stay on this PC and can be read by local apps. Uninstalling Orbit Monitor leaves the shared driver installed.
+请从 GitHub Releases 下载安装包。管理员确认后安装自启服务及所需的 PawnIO 驱动。数据仅在本机处理，其他本机应用可读取。卸载监控程序后共享驱动保留。
+GitHub Releases から入手できます。管理者の承認後、自動起動サービスと必要に応じて PawnIO を導入します。計測値は PC 内で処理され、他のローカルアプリも読み取れます。アンインストール後も共有ドライバーは残ります。
 
 Thank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.
 
 感谢 SpaceX 团队在航天科技领域为全人类取得的卓越成就。
 
 航空宇宙技術の分野で全人類のために卓越した成果を上げてきた SpaceX チームの皆様に感謝します。
+
+Sky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/
 
 AntDesk-Orbit · Antknt47
 https://github.com/Antknt47/AntDesk-Orbit/releases

@@ -1,0 +1,23 @@
+Orbit — Earth from Space & System Monitor
+
+Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens.
+
+Earth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.
+
+Fly your own orbit
+Drag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume.
+
+Choose your view
+Extreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language. Try 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.
+
+Optional local monitoring
+Live readings require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.
+
+Setup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.
+
+Thank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.
+
+Sky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/
+
+AntDesk-Orbit · Antknt47
+https://github.com/Antknt47/AntDesk-Orbit/releases

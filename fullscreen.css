@@ -114,6 +114,10 @@ header div { margin-top:.24em; font-size:1.12em; letter-spacing:.075em; color:#d
 .globe canvas { position:absolute; width:83%; height:83%; inset:8.5%; border-radius:50%; box-shadow:0 0 1em #5fb4ff32; }
 .navigation-info { text-align:right; min-width:10.4em; }
 .navigation-info span { letter-spacing:.24em; }
+.globe[aria-disabled=true], .globe[aria-disabled=true] .camera-marker { cursor:default; }
+.navigation-info .sight-caption { display:block; width:10.4em; margin-left:auto; letter-spacing:.14em; white-space:nowrap; animation:sight-in .24s ease-out; }
+@keyframes sight-in { from { opacity:0; transform:translateY(.24em); } }
+@media (prefers-reduced-motion:reduce) { .navigation-info .sight-caption { animation:none; } }
 output { display:block; margin:.45em 0 0; font-size:1.17em; font-weight:600; white-space:pre; }
 .controls {
   position:absolute; right:0; top:0; bottom:0; pointer-events:none;

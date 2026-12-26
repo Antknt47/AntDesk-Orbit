@@ -1,8 +1,19 @@
+Extreme and Milky Way sky photography: ESO/S. Brunier
+https://www.eso.org/public/images/eso0932a/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Two fixed planet images are masked with adjacent sky. Atlas uses a
+2048 x 1024 copy with these masks baked in (sky-atlas.jpg). The
+6000 x 3000 panorama is reprojected and color graded. Derived assets include
+star-suppressed luminance detail (sky-detail.jpg) and point-source positions,
+intensities and colors (sky-peaks.bin). Orbit reconstructs 902 matched bright
+stars using HYG magnitudes and colors. The catalog renderer is used when sky
+photography is inactive.
+
 HYG v4.1 — David Nash / Astronexus
 https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
 The catalog subset in src/stars.json excludes the Sun, selects V magnitude <= 6.5,
 retains HYG ID, J2000 coordinates, V magnitude and B-V, and rounds coordinates.
-The adapted data (8,920 stars) is licensed under CC BY-SA 4.0.
+The adapted data (8,920 stars and the sky-matches.json subset) is licensed under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Blue Marble: Next Generation Base Map — NASA Earth Observatory, Reto Stöckli

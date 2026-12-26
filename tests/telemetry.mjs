@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 export async function verifyTelemetry(browser,url) {
-  const page = await browser.newPage();
+  const page = await browser.newPage({locale:'ja-JP',viewport:{width:1280,height:720}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   let state = 'ok', polls = 0;
@@ -18,7 +18,7 @@ export async function verifyTelemetry(browser,url) {
     await page.goto(url+'?live&sky=static');
     const gpu = page.locator('.gpu strong');
     const offline = page.locator('footer.orbit-only');
-    const simulated = page.getByText('SIMULATED');
+    const simulated = page.locator('aside');
     const connect = () => page.waitForFunction(()=>document.querySelector('.gpu strong')?.textContent==='42.5');
     await connect();
     assert.equal(await page.locator('.cpu strong').textContent(),'0.0');
@@ -83,9 +83,29 @@ export async function verifyTelemetry(browser,url) {
     }),value);
     await mode('demo');
     await simulated.waitFor({timeout:2500});
+    assert.equal(await simulated.textContent(),'シミュレーション');
     for (const [language,label] of [['zh-chs','模拟数据'],['ja-jp','シミュレーション'],['es-es','SIMULATED'],['en-us','SIMULATED']]) {
       await page.evaluate(language=>window.wallpaperPropertyListener.applyGeneralProperties({language}),language);
       await page.getByText(label,{exact:true}).waitFor({timeout:3000});
+    }
+    const selectLanguage = value => page.evaluate(value=>window.wallpaperPropertyListener.applyUserProperties({
+      orbitlanguage:{value}
+    }),value);
+    for (const [choice,lang,button,down,power,date] of [
+      ['zh','zh-Hans','轨道观光','下行','功耗',/年.*月.*日.*星期/],
+      ['ja','ja','軌道ツアー','受信','消費電力',/年.*月.*日.*曜日/],
+      ['en','en','Sightseeing','DOWN','POWER',/^[A-Za-z]+,/],
+      ['auto','zh-Hans','轨道观光','下行','功耗',/年.*月.*日.*星期/]
+    ]) {
+      await selectLanguage(choice);
+      if (choice!=='auto') await page.evaluate(()=>window.wallpaperPropertyListener.applyGeneralProperties({language:'zh-chs'}));
+      await page.getByRole('button',{name:button}).waitFor({timeout:2500});
+      assert.equal(await page.locator('html').getAttribute('lang'),lang);
+      assert.equal(await page.locator('[data-metric="down"] span').textContent(),down);
+      assert.equal(await page.locator('[data-metric="gpuPower"] span').textContent(),power);
+      assert.match(await page.getByTestId('date').textContent(),date);
+      assert.ok(await page.locator('.details [data-metric] span').evaluateAll(nodes=>nodes.every(node=>
+        node.getBoundingClientRect().width<=node.parentElement.getBoundingClientRect().width+1)));
     }
     await mode('live');
     await offline.waitFor({timeout:2500});
