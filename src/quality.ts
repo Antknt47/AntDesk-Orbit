@@ -120,7 +120,7 @@ window.wallpaperPropertyListener = {
       }
     }
     const route=properties.orbitroute?.value;
-    if (route==='cities' || route==='classic') selectRoute(route,settings,settings.speed);
+    if (route==='sunrise' || route==='cities' || route==='classic') selectRoute(route,settings,settings.speed);
     const motion = properties.orbitmotion?.value;
     if (quality === 'atlas' || quality === 'balanced' || quality === 'ultra' || quality === 'extreme') settings.quality = quality;
     if (['auto','static','5','10','15','30'].includes(String(motion))) settings.motion = String(motion);

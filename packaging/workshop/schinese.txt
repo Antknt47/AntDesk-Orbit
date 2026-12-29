@@ -1,23 +1,72 @@
 Orbit — 轨道地球与系统监控
 
-Orbit 1.1 从太平洋上空启程。沿默认轨道欣赏日出与日落，也可以切回经典轨道。点击取景框，依次前往「黄金日落」「银河」，再就近回到默认轨道。长按 1.5 秒恢复所选轨道和镜头。
+从距离地表约 400 公里的近地轨道俯瞰地球，在桌面上实时掌握电脑的运行状态。
 
-地球、本地时钟和交互式地球仪可离线使用，无需额外安装。想先看看仪表效果，请在「监控数据」中选择「演示」。此模式显示模拟读数。
+Orbit 是一款基于 WebGL 2 实时渲染的动态壁纸，将轨道飞行模拟、地球视觉效果与航天控制中心风格的遥测界面融为一体。
 
-控制飞行
-拖动地球仪即可接管，点击圆点可反转飞行和观察方向。点击小锁将相机固定在同一地点上空，再次点击继续飞行。
+[h2]核心功能[/h2]
+• 实时模拟近地轨道飞行、地球自转与昼夜变化
+• 交互式地球仪，自由调整飞行位置与方向
+• 预设观景轨道与动态镜头控制
+• CPU、GPU、内存、网络及硬件温度监控
+• 支持简体中文、日语和英语，可跟随系统语言
+• 支持离线运行
 
-选择镜头与画质
-Extreme 画质加入体积云和真实星空摄影。画面语言可跟随系统，或手动选择简体中文、日语和英语。 用 28 mm 收入更宽的地平线，或切到 85 mm 细看云层。调色、曝光和星光均可调整。默认画质为「均衡」，「电影」增加地表细节，「星图 · 省电」降低 GPU 开销。选择「静态」可冻结背景，时钟和仪表继续更新。完整地球画面需要 WebGL 2。云层与天气并非实时数据。
+[h2]图形渲染[/h2]
+[b]大气与光照[/b]
+实时计算大气散射、晨昏过渡与夜间气辉，呈现太阳穿越地平线时的光照变化。
 
-可选的本机监控
-显示真实读数需要单独安装 Orbit Monitor，适用于 Windows 10/11 x64。可在 GitHub Releases 下载 Orbit.Monitor.Setup.exe。选择「监控数据 → 本机」，服务连接后仪表自动显示。可查看 CPU 和 GPU 负载、30 秒历史曲线、内存、显存、网速，以及硬件支持的温度和功耗读数。
+[b]体积云与海洋[/b]
+通过多层云体、立体投影与海面反射，表现不同太阳高度下的云层结构与海洋光影。
 
-安装时需管理员确认，以注册自动启动的 Windows 服务，并按需安装共享驱动 PawnIO。读数仅在本机处理，其他本机应用也能读取。可在 Windows「设置 → 应用」中卸载 Orbit Monitor，PawnIO 将保留。
+[b]真实星空[/b]
+基于 ESO 全天星空摄影与 HYG 恒星数据库，呈现银河、星云与具有真实位置、亮度及色彩差异的恒星。
 
+[b]摄影与镜头[/b]
+支持 28 mm 至 85 mm 等效焦距，提供真实摄影与电影摄影模式，可独立调整曝光、调色与星光效果。
+
+默认起航点改为日出位置，默认画质调整为 Extreme。如需降低 GPU 占用，可切换至均衡或省电模式。
+
+[h2]系统遥测[/h2]
+采用航天控制中心风格的仪表设计，通过数字平滑过渡、同步仪表动画与历史曲线，直观呈现系统负载的动态变化。
+
+• CPU / GPU 使用率、温度与功耗
+• RAM / VRAM 使用量及占用比例
+• 网络上传与下载速度
+• SSD 温度
+• 本地时间与日期
+
+[h2]交互操作[/h2]
+• 拖动地球仪｜调整飞行位置与轨道
+• 点击当前位置｜反转飞行与观察方向
+• 点击观景按钮｜切换预设观景机位
+• 长按观景按钮 1.5 秒｜恢复默认镜头与所选轨道
+• 点击锁定按钮｜固定或释放相机位置
+
+[h2]Orbit Monitor · 系统监控组件（可选）[/h2]
+壁纸本体无需额外安装即可运行。显示真实硬件数据需要安装 Orbit Monitor。
+
+[url=https://github.com/Antknt47/AntDesk-Orbit/releases]下载 Orbit Monitor · GitHub Releases[/url]
+
+• 支持 Windows 10 / 11 x64
+• 基于 LibreHardwareMonitorLib
+• 一键安装，开机自动运行
+• 所有监控数据均在本机处理
+• 支持通过 Windows 设置卸载
+
+安装时需要管理员权限，并根据需要安装 PawnIO 驱动。部分传感器数据取决于硬件支持情况。
+
+如需预览仪表效果，可在壁纸设置中选择「监控数据 → 演示」。
+
+[h2]开源项目[/h2]
+[url=https://github.com/Antknt47/AntDesk-Orbit]AntDesk-Orbit · GitHub[/url]
+
+欢迎提交问题与改进建议。
+
+[h2]致谢[/h2]
 感谢 SpaceX 团队在航天科技领域为全人类取得的卓越成就。
 
-Sky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/
+星空摄影：[url=https://www.eso.org/public/images/eso0932a/]ESO/S. Brunier[/url]（[url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]），经遮罩处理、重新投影和调色。
+恒星数据：[url=https://github.com/astronexus/HYG-Database]HYG v4.1[/url]，David Nash / Astronexus。
 
-AntDesk-Orbit · Antknt47
-https://github.com/Antknt47/AntDesk-Orbit/releases
+[url=https://github.com/Antknt47/AntDesk-Orbit/blob/main/THIRD_PARTY_NOTICES.md]完整素材来源与授权声明[/url]

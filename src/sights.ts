@@ -145,6 +145,20 @@ export const cityRoute:SightScript={
   }
 };
 
+// Find the rising intersection of the existing ground track and the solar limb.
+// Invert scenic timing once at departure, then let the route advance normally.
+export function sunriseEntry(utc:number) {
+  const {origin,tangent}=trackBasis(utc);
+  const frame=orbitFrame(utc,1,1);
+  const {sun}=calculate({...frame,positionKm:[0,0,0]});
+  const light:Vector=[sun[0],sun[1],sun[2]];
+  const x=dot(light,origin), y=dot(light,tangent);
+  const dip=Math.acos(frame.earthRadiusKm/Math.hypot(...frame.positionKm));
+  const target=Math.sin(.55*rad-dip);
+  const angle=Math.atan2(y,x)-Math.acos(Math.max(-1,target/Math.hypot(x,y)));
+  return cityRoute.nearestElapsed!(utc,turn(origin,tangent,angle));
+}
+
 const sights:Sight[]=[{
   name:{en:'Golden Sunset',zh:'黄金日落',ja:'黄金の夕景'},
   create:utc=>({

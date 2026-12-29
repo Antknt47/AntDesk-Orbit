@@ -23,7 +23,7 @@ for (const lang of ['en-us','zh-chs','ja-jp']) {
     assert(localization[lang][key]?.trim(),lang+' missing '+key);
   }
 }
-for (const [key,value] of Object.entries({route:'cities',language:'auto',quality:'balanced',photo:'cinematic',lens:'35',grade:'film',
+for (const [key,value] of Object.entries({route:'sunrise',language:'auto',quality:'extreme',photo:'cinematic',lens:'35',grade:'film',
   stars:'cinematic',taskbar:'auto',motion:'auto',telemetry:'live'})) {
   const property = properties['orbit'+key];
   assert.equal(property.value,value);

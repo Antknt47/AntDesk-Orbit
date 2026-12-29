@@ -1,6 +1,6 @@
 {
   "title": "Orbit — Earth from Space & System Monitor",
-  "description": "Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens.\n\nEarth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.\n\nFly your own orbit\nDrag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume.\n\nChoose your view\nExtreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language. Try 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.\n\nOptional local monitoring\nLive readings require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.\n\nSetup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.\n\nThank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.\n\nSky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/\n\nAntDesk-Orbit · Antknt47\nhttps://github.com/Antknt47/AntDesk-Orbit/releases",
+  "description": "Orbit 1.1.1 opens at sunrise. Select Pacific start for the previous departure point. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens.\n\nEarth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.\n\nFly your own orbit\nDrag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume.\n\nChoose your view\nExtreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language. Try 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Extreme is the default. Choose Balanced or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.\n\nOptional local monitoring\nLive readings require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.\n\nSetup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.\n\nThank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.\n\nSky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/\n\nAntDesk-Orbit · Antknt47\nhttps://github.com/Antknt47/AntDesk-Orbit/releases",
   "contentrating": "Everyone",
   "tags": ["Technology"],
   "type": "web",
@@ -59,7 +59,7 @@
         "order": 3,
         "text": "user_orbitquality",
         "type": "combo",
-        "value": "balanced",
+        "value": "extreme",
         "options": [
           {
             "value": "atlas",
@@ -319,8 +319,12 @@
         "order": 18,
         "text": "user_orbitroute",
         "type": "combo",
-        "value": "cities",
+        "value": "sunrise",
         "options": [
+          {
+            "value": "sunrise",
+            "label": "user_orbitroute_sunrise"
+          },
           {
             "value": "cities",
             "label": "user_orbitroute_cities"
@@ -341,7 +345,8 @@
     "localization": {
       "en-us": {
         "user_orbitroute": "Orbit preset",
-        "user_orbitroute_cities": "Default orbit",
+        "user_orbitroute_sunrise": "Sunrise start",
+        "user_orbitroute_cities": "Pacific start",
         "user_orbitroute_classic": "Classic orbit",
         "user_orbitlanguage": "Wallpaper language",
         "user_orbitlanguage_auto": "Follow system",
@@ -406,7 +411,8 @@
       },
       "zh-chs": {
         "user_orbitroute": "预设轨道",
-        "user_orbitroute_cities": "默认轨道",
+        "user_orbitroute_sunrise": "日出起航",
+        "user_orbitroute_cities": "太平洋起航",
         "user_orbitroute_classic": "经典轨道",
         "user_orbitlanguage": "壁纸语言",
         "user_orbitlanguage_auto": "跟随系统",
@@ -471,7 +477,8 @@
       },
       "ja-jp": {
         "user_orbitroute": "軌道プリセット",
-        "user_orbitroute_cities": "初期軌道",
+        "user_orbitroute_sunrise": "日の出から開始",
+        "user_orbitroute_cities": "太平洋上空から開始",
         "user_orbitroute_classic": "従来の軌道",
         "user_orbitlanguage": "壁紙の言語",
         "user_orbitlanguage_auto": "システムに合わせる",

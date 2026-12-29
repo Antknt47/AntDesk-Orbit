@@ -1,6 +1,6 @@
 import { cross, dot, initialFlight, orbitFrame, phaseAt, type Camera, reversed, turn, type Flight, type OrbitFrame, type Vector } from './orbit';
 
-import { cityRoute, earthBasis, type Sight } from './sights';
+import { cityRoute, sunriseEntry, earthBasis, type Sight } from './sights';
 import { sampleScript, type SightScript } from './sight-script';
 import { pilotTime } from './pilot';
 export const orbitTime = () => import.meta.env.MODE==='localpilot' ? pilotTime() : Date.now();
@@ -10,17 +10,19 @@ export const tilt = 8*Math.PI/180;
 export const flight: Flight = {...initialFlight};
 let activeScript:SightScript|undefined;
 let departure:number|undefined;
-let homeRoute:'cities'|'classic'|undefined;
+type Route = 'sunrise'|'cities'|'classic';
+let homeRoute:Route|undefined;
 
-export function selectRoute(route:'cities'|'classic',base:Camera,degrees:number){
+export function selectRoute(route:Route,base:Camera,degrees:number){
   if(homeRoute===route)return;
   const switching=homeRoute!==undefined;
   homeRoute=route;
   // A cold host can deliver its first route after a sightseeing click.
   if(!switching && (tour?.script || activeScript))return;
-  if(current)visit(base,degrees,undefined,switching);
+  if(!switching && (held || target || tour))return;
+  if(switching && current)visit(base,degrees,undefined,false);
   else {
-    activeScript=route==='cities'?cityRoute:undefined;
+    activeScript=route==='classic'?undefined:cityRoute;
     departure=undefined;
   }
 }
@@ -174,9 +176,11 @@ export function visit(base:Camera,degrees:number,scene?:{script:SightScript;sigh
   lockCamera(false);
   sightPhotography=!!scene?.sight.photography;
   const utc=orbitTime();
-  const script=scene?scene.script:homeRoute==='cities'?cityRoute:undefined;
+  const home=homeRoute==='cities' || homeRoute==='sunrise'?cityRoute:undefined;
+  const script=scene?.script ?? home;
   // Measure from the last displayed frame, including paused and locked views.
-  const entry=nearest && current?script?.nearestElapsed?.(current.utcMs,current.radial)??0:0;
+  const entry=!scene && homeRoute==='sunrise' ? sunriseEntry(utc)
+    : nearest && current ? script?.nearestElapsed?.(current.utcMs,current.radial)??0 : 0;
   const from={...cameraFor(base)};
   const {flight:end,camera:to}=script?sampleScript(script,utc,entry,base):{flight:initialFlight,camera:base};
   leaveRoute();
@@ -226,7 +230,8 @@ function moveView(dt:number,instant:boolean,utc:number,wide:number) {
 // without drawing or restarting the acceleration ramp on each pointer event.
 export function advance(now:number, base:Camera, fps:number, instant:boolean, degrees:number, utc:number, wide:number) {
   if(activeScript && !held){
-    const elapsed=Math.max(0,utc-(departure??=utc));
+    departure??=homeRoute==='sunrise'?utc-sunriseEntry(utc):utc;
+    const elapsed=Math.max(0,utc-departure);
     const pose=sampleScript(activeScript,utc,elapsed,base);
     Object.assign(flight,pose.flight);
     view=pose.camera;

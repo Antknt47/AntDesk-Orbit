@@ -1,32 +1,59 @@
 Orbit — Earth from Space & System Monitor
 
-[b]English[/b]
-Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens. Drag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume. Extreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language.
+[h2]English[/h2]
+Watch Earth from low orbit, about 400 km above the surface, and track your PC’s performance in real time on your desktop.
 
-Earth, the clock and globe work offline. Telemetry → Demo previews simulated gauges. For live CPU, GPU, memory and network readings, install Orbit Monitor separately and select Local. Gauges hide when disconnected. Sensor support varies.
+Orbit is a live wallpaper rendered in real time with WebGL 2. It pairs a simulated flight around Earth with a telemetry display inspired by mission control.
 
-[b]简体中文[/b]
-Orbit 1.1 从太平洋上空启程。沿默认轨道欣赏日出与日落，也可以切回经典轨道。点击取景框，依次前往「黄金日落」「银河」，再就近回到默认轨道。长按 1.5 秒恢复所选轨道和镜头。 拖动地球仪即可接管，点击圆点可反转飞行和观察方向。点击小锁将相机固定在同一地点上空，再次点击继续飞行。 Extreme 画质加入体积云和真实星空摄影。画面语言可跟随系统，或手动选择简体中文、日语和英语。
+• Follow a low Earth orbit as the planet rotates and daylight gives way to night.
+• Use the interactive globe to change your position and flight direction.
+• Explore preset routes with guided camera movements.
+• The default starting point has changed to sunrise. Extreme is now the default quality setting. Switch to Balanced or Atlas to reduce GPU load.
+• Monitor CPU and GPU load, memory usage, network speeds and hardware temperatures.
+• Follow your system language or choose English, Simplified Chinese or Japanese.
+• Run offline.
 
-地球、时钟与地球仪可离线使用。「监控数据 → 演示」显示模拟读数。查看真实 CPU、GPU、内存与网速需另装 Orbit Monitor 并选择「本机」。断开连接时仪表隐藏，可用指标因硬件而异。
-
-[b]日本語[/b]
-Orbit 1.1 は太平洋上空から出発します。初期軌道で日の出と日没を楽しむほか、従来の軌道も選べます。ファインダーをクリックすると「黄金の夕景」「天の川」の順に移動し、初期軌道の近くの地点に合流します。1.5 秒長押しすると、選択した軌道とレンズに戻ります。 地球儀をドラッグすると手動で操作できます。点をクリックすると進行方向と視線が反転します。鍵でカメラを同じ地点の上空に固定し、もう一度クリックすると飛行を再開します。 Extreme では立体的な雲と実写の星空を楽しめます。表示言語はシステムに合わせるか、日本語、簡体字中国語、英語から選べます。
-
-地球の映像、時計、地球儀はオフラインで使えます。「計測データ → デモ」では模擬データを表示します。CPU・GPU、メモリ、通信速度の実測には Orbit Monitor を別途導入し、「この PC」を選びます。未接続時は計器が隠れます。対応項目は機器によって異なります。
-
-[b]Orbit Monitor · Windows 10/11 x64[/b]
-Download from GitHub Releases · Orbit.Monitor.Setup.exe. Administrator approval installs an automatic Windows service and PawnIO if needed. Readings stay on this PC and can be read by local apps. Uninstalling Orbit Monitor leaves the shared driver installed.
-请从 GitHub Releases 下载安装包。管理员确认后安装自启服务及所需的 PawnIO 驱动。数据仅在本机处理，其他本机应用可读取。卸载监控程序后共享驱动保留。
-GitHub Releases から入手できます。管理者の承認後、自動起動サービスと必要に応じて PawnIO を導入します。計測値は PC 内で処理され、他のローカルアプリも読み取れます。アンインストール後も共有ドライバーは残ります。
+The wallpaper runs on its own. Install Orbit Monitor to display live readings from your PC.
 
 Thank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.
 
+[h2]简体中文[/h2]
+从距离地表约 400 公里的近地轨道俯瞰地球，在桌面上实时掌握电脑的运行状态。
+
+Orbit 是一款基于 WebGL 2 实时渲染的动态壁纸，将轨道飞行模拟、地球视觉效果与航天控制中心风格的遥测界面融为一体。
+
+• 实时模拟近地轨道飞行、地球自转与昼夜变化
+• 交互式地球仪，自由调整飞行位置与方向
+• 预设观景轨道与动态镜头控制
+• 默认起航点改为日出位置，默认画质调整为 Extreme。如需降低 GPU 占用，可切换至均衡或省电模式。
+• CPU、GPU、内存、网络及硬件温度监控
+• 支持简体中文、日语和英语，可跟随系统语言
+• 支持离线运行
+
+壁纸本体无需额外安装即可运行。显示真实硬件数据需要安装 Orbit Monitor。
+
 感谢 SpaceX 团队在航天科技领域为全人类取得的卓越成就。
+
+[h2]日本語[/h2]
+高度約400 kmの軌道から地球を眺めながら、デスクトップでPCの動作状況をリアルタイムに確認できます。
+
+Orbit は、WebGL 2 で地球をリアルタイムに描画するライブ壁紙です。軌道飛行のシミュレーションに、宇宙管制室をイメージしたテレメトリー表示を組み合わせました。
+
+• 地球低軌道での飛行、地球の自転、昼夜の移り変わりをリアルタイムに再現
+• 地球儀を使って飛行位置と進行方向を自由に調整
+• プリセット軌道に沿った飛行と自動カメラ制御
+• 飛行開始時に日の出が見えるよう、初期位置を変更しました。画質の初期設定は「Extreme」です。GPU 負荷を抑えるには、画質を「標準」または省電力モードに切り替えてください。
+• CPU・GPUの負荷、メモリ使用量、通信速度、各部の温度をモニタリング
+• システムの言語設定に連動。日本語、簡体字中国語、英語から手動で選択することも可能
+• オフライン動作に対応
+
+壁紙は単体で動作します。PCの実測値を表示するには、別途 Orbit Monitor をインストールしてください。
 
 航空宇宙技術の分野で全人類のために卓越した成果を上げてきた SpaceX チームの皆様に感謝します。
 
-Sky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/
+[url=https://github.com/Antknt47/AntDesk-Orbit/releases]Download Orbit Monitor · GitHub Releases[/url]
 
-AntDesk-Orbit · Antknt47
-https://github.com/Antknt47/AntDesk-Orbit/releases
+Sky photography by [url=https://www.eso.org/public/images/eso0932a/]ESO/S. Brunier[/url] ([url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]), masked, reprojected and color graded.
+Star data adapted from [url=https://github.com/astronexus/HYG-Database]HYG v4.1[/url] by David Nash / Astronexus.
+
+[url=https://github.com/Antknt47/AntDesk-Orbit/blob/main/THIRD_PARTY_NOTICES.md]Full credits and licenses[/url]

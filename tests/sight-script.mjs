@@ -4,7 +4,7 @@ import { dot, orbitFrame, periodMs, project, phaseAt, turn } from '../src/orbit.
 import { ephemeris } from '../src/ephemeris.ts';
 
 const load = async name => (await runnerImport('./src/'+name+'.ts',{configFile:false})).module;
-const { cityRoute, nextSight } = await load('sights');
+const { cityRoute, sunriseEntry, nextSight } = await load('sights');
 const { sampleScript, cameraTrack } = await load('sight-script');
 const calc=ephemeris();
 const base={lens:35,horizon:15,yaw:0,roll:0};
@@ -32,6 +32,13 @@ function frameAt(script,start,ms) {
 let cuts=0, crossings=0, maxPan=0;
 for(const month of [2,5,8,11]){
   const start=Date.UTC(2026,month,20);
+  for(let h=0;h<24;h++){
+    const utc=start+h*3600000, entry=sunriseEntry(utc);
+    const shot=frameAt(cityRoute,utc-entry,entry);
+    assert.ok(shot.visible && Math.abs(shot.altitude-.55)<.01);
+    assert.ok(Math.abs(shot.point.x-960)<40);
+    assert.ok(frameAt(cityRoute,utc-entry,entry+5000).altitude>shot.altitude);
+  }
   const sunset=nextSight(0,start).script;
   const galaxy=nextSight(1,start).script;
   assert.notEqual(galaxy,cityRoute);

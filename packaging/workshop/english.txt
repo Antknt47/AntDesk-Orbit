@@ -1,23 +1,72 @@
 Orbit — Earth from Space & System Monitor
 
-Orbit 1.1 starts over the Pacific. Follow the default route through sunrise and sunset, or switch to Classic orbit. Click the viewfinder for Golden Sunset, the Milky Way and a return to the nearest part of the default route. Hold for 1.5 seconds to restore your route and lens.
+Watch Earth from low orbit, about 400 km above the surface, and track your PC’s performance in real time on your desktop.
 
-Earth, the local clock and the interactive globe work offline with no extra setup. To preview the gauges, choose Telemetry → Demo. The readings in Demo are simulated.
+Orbit is a live wallpaper rendered in real time with WebGL 2. It pairs a simulated flight around Earth with a telemetry display inspired by mission control.
 
-Fly your own orbit
-Drag the globe to take control. Click the dot to reverse flight and view. The padlock holds the camera over one location. Click again to resume.
+[h2]Key features[/h2]
+• Follow a low Earth orbit as the planet rotates and daylight gives way to night.
+• Use the interactive globe to change your position and flight direction.
+• Explore preset routes with guided camera movements.
+• Monitor CPU and GPU load, memory usage, network speeds and hardware temperatures.
+• Follow your system language or choose English, Simplified Chinese or Japanese.
+• Run offline.
 
-Choose your view
-Extreme adds volumetric clouds and a photographic sky. Choose English, Simplified Chinese or Japanese, or follow the system language. Try 28 mm for a wide horizon or 85 mm for a closer look at the clouds. Adjust the color grade, exposure and stars. Start with Balanced, choose Ultra for more surface detail or Atlas for lower GPU use. Still freezes the background while the clock and gauges continue to update. The full Earth view requires WebGL 2. Clouds and weather are not live.
+[h2]Graphics[/h2]
+[b]Atmosphere and lighting[/b]
+Real-time atmospheric scattering, twilight and night airglow capture the changing light as the Sun crosses the horizon.
 
-Optional local monitoring
-Live readings require Orbit Monitor for Windows 10/11 x64, available separately from the wallpaper. Check GitHub Releases for Orbit.Monitor.Setup.exe. With Telemetry → Local, gauges appear when the service connects. See CPU and GPU load, 30-second history, memory, network rates and available temperatures and power readings. Sensor support varies.
+[b]Volumetric clouds and oceans[/b]
+Layers of clouds cast shadows on the surface below. As the Sun changes elevation, the light reveals the contours of the clouds and shifts the reflections on the ocean.
 
-Setup requires administrator approval for an automatic Windows service and installs the shared PawnIO driver if needed. Readings stay on this PC. Other local apps can read them. Uninstall Orbit Monitor in Windows Settings → Apps. PawnIO stays installed.
+[b]Night sky[/b]
+All-sky photography from ESO reveals the Milky Way and nebulae. Star positions, brightness and color are based on the HYG star catalog.
 
+[b]Camera and lenses[/b]
+Choose from equivalent focal lengths of 28 mm to 85 mm in photographic or cinematic mode. Adjust exposure, color grading and starlight independently.
+
+The default starting point has changed to sunrise. Extreme is now the default quality setting. Switch to Balanced or Atlas to reduce GPU load.
+
+[h2]System telemetry[/h2]
+The readouts and gauges move in sync, with smooth transitions between readings. History graphs show how system load changes over time.
+
+• CPU and GPU utilization, temperature and power draw
+• RAM and VRAM usage in GiB and as a percentage of total capacity
+• Upload and download speeds
+• SSD temperature
+• Local time and date
+
+[h2]Controls[/h2]
+• Drag the globe to change your position and orbit.
+• Click the position marker to reverse both flight direction and camera view.
+• Click the viewfinder to cycle through preset views.
+• Hold the viewfinder for 1.5 seconds to restore the default lens and your selected orbit.
+• Click the padlock to hold the camera over one location or resume flight.
+
+[h2]Orbit Monitor · Optional system monitoring[/h2]
+The wallpaper runs on its own. Install Orbit Monitor to display live readings from your PC.
+
+[url=https://github.com/Antknt47/AntDesk-Orbit/releases]Download Orbit Monitor · GitHub Releases[/url]
+
+• Windows 10 and 11 (x64)
+• Built on LibreHardwareMonitorLib
+• One-click installation and automatic startup
+• All readings processed locally on your PC
+• Uninstall through Windows Settings
+
+Setup requires administrator approval and installs the PawnIO driver if needed. Available readings depend on your hardware.
+
+To preview the gauges with simulated data, select Telemetry → Demo in the wallpaper settings.
+
+[h2]Open source[/h2]
+[url=https://github.com/Antknt47/AntDesk-Orbit]AntDesk-Orbit · GitHub[/url]
+
+Bug reports and suggestions are welcome.
+
+[h2]Credits[/h2]
 Thank you to the SpaceX team for your outstanding achievements in aerospace technology for the benefit of all humanity.
 
-Sky photography adapted from ESO/S. Brunier (CC BY 4.0) · https://www.eso.org/public/images/eso0932a/
+Sky photography by [url=https://www.eso.org/public/images/eso0932a/]ESO/S. Brunier[/url] ([url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url]), masked, reprojected and color graded.
+Star data adapted from [url=https://github.com/astronexus/HYG-Database]HYG v4.1[/url] by David Nash / Astronexus.
 
-AntDesk-Orbit · Antknt47
-https://github.com/Antknt47/AntDesk-Orbit/releases
+[url=https://github.com/Antknt47/AntDesk-Orbit/blob/main/THIRD_PARTY_NOTICES.md]Full credits and licenses[/url]
